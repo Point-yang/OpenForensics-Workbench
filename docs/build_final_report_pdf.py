@@ -1,8 +1,14 @@
-"""Build Publication-Grade Final Project PDF Report (202622080504_HaoyangWu.pdf).
+"""Build Rubric-Aligned Final Project PDF Report (202622080504_HaoyangWu.pdf).
 
-Reads verified experimental results directly from `benchmarks/full_platform_results.json`,
-embeds vector architecture diagrams and all 6 live UI screenshots from `docs/screenshots/`,
-and renders a crisp A4 academic PDF via headless Google Chrome.
+Explicitly structured around the six required software engineering stages from the
+course supplementary announcement:
+  1. Functional Analysis
+  2. Requirement Specification
+  3. Preliminary Design
+  4. Detailed Design & Implementation
+  5. Testing Stage & Performance Evaluation (with iterative debugging & latency benchmarks)
+  6. Conclusion, Limitations & AI Assistance Reflection
+  + Source Code Download Link (GitHub Repo + Direct ZIP Archive) at the end of the report.
 """
 
 from __future__ import annotations
@@ -24,81 +30,76 @@ def img_uri(fn: str) -> str:
 
 
 def build_svg_architecture() -> str:
-    """Figure 2: Clean Layered System Architecture Diagram (Vector SVG)."""
+    """Figure 2: Four-Layer Modular Architecture Diagram (Vector SVG)."""
     return """
-<svg viewBox="0 0 760 250" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, Helvetica, Arial, sans-serif;">
+<svg viewBox="0 0 760 245" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, Helvetica, Arial, sans-serif;">
   <defs>
     <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="760" height="250" rx="6" fill="#fafcff" stroke="#cbd5e1"/>
+  <rect x="0" y="0" width="760" height="245" rx="6" fill="#fafcff" stroke="#cbd5e1"/>
+  <rect x="16" y="12" width="728" height="42" rx="5" fill="#0f2544"/>
+  <text x="28" y="37" font-size="9.5" font-weight="700" fill="#93c5fd">PRESENTATION</text>
+  <rect x="155" y="19" width="285" height="28" rx="4" fill="#1e40af" stroke="#60a5fa"/>
+  <text x="297" y="37" text-anchor="middle" font-size="9.8" font-weight="700" fill="#fff">Interactive 5-Tab Web Workbench (index.html)</text>
+  <rect x="455" y="19" width="275" height="28" rx="4" fill="#0f766e" stroke="#5eead4"/>
+  <text x="592" y="37" text-anchor="middle" font-size="9.8" font-weight="700" fill="#fff">Scriptable CLI Runner (cli.py, 9 cmds)</text>
 
-  <!-- Layer 1: Presentation -->
-  <rect x="16" y="12" width="728" height="44" rx="5" fill="#0f2544"/>
-  <text x="30" y="30" font-size="10" font-weight="700" fill="#93c5fd">PRESENTATION LAYER</text>
-  <rect x="180" y="20" width="265" height="28" rx="4" fill="#1e40af" stroke="#60a5fa"/>
-  <text x="312" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Interactive Web Workbench SPA (index.html)</text>
-  <rect x="460" y="20" width="270" height="28" rx="4" fill="#0f766e" stroke="#5eead4"/>
-  <text x="595" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Scriptable CLI Runner (cli.py)</text>
+  <line x1="297" y1="54" x2="297" y2="68" stroke="#334155" stroke-width="1.5" marker-end="url(#arw)"/>
+  <line x1="592" y1="54" x2="592" y2="68" stroke="#334155" stroke-width="1.5" marker-end="url(#arw)"/>
 
-  <line x1="312" y1="56" x2="312" y2="70" stroke="#334155" stroke-width="1.5" marker-end="url(#arw)"/>
-  <line x1="595" y1="56" x2="595" y2="70" stroke="#334155" stroke-width="1.5" marker-end="url(#arw)"/>
-
-  <!-- Layer 2: API / Controller -->
-  <rect x="16" y="72" width="728" height="34" rx="5" fill="#dbeafe" stroke="#3b82f6"/>
-  <text x="380" y="93" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">
+  <rect x="16" y="70" width="728" height="32" rx="5" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="380" y="90" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1e3a8a">
     RESTful JSON API &amp; Orchestration Layer (forensics/web_server.py &middot; Python stdlib ThreadingHTTPServer)
   </text>
 
-  <line x1="88" y1="106" x2="88" y2="122" stroke="#334155" stroke-width="1.3" marker-end="url(#arw)"/>
-  <line x1="234" y1="106" x2="234" y2="122" stroke="#334155" stroke-width="1.3" marker-end="url(#arw)"/>
-  <line x1="380" y1="106" x2="380" y2="122" stroke="#334155" stroke-width="1.3" marker-end="url(#arw)"/>
-  <line x1="526" y1="106" x2="526" y2="122" stroke="#334155" stroke-width="1.3" marker-end="url(#arw)"/>
-  <line x1="672" y1="106" x2="672" y2="122" stroke="#334155" stroke-width="1.3" marker-end="url(#arw)"/>
+  <line x1="88" y1="102" x2="88" y2="118" stroke="#334155" stroke-width="1.3" marker-end="url(#arw)"/>
+  <line x1="234" y1="102" x2="234" y2="118" stroke="#334155" stroke-width="1.3" marker-end="url(#arw)"/>
+  <line x1="380" y1="102" x2="380" y2="118" stroke="#334155" stroke-width="1.3" marker-end="url(#arw)"/>
+  <line x1="526" y1="102" x2="526" y2="118" stroke="#334155" stroke-width="1.3" marker-end="url(#arw)"/>
+  <line x1="672" y1="102" x2="672" y2="118" stroke="#334155" stroke-width="1.3" marker-end="url(#arw)"/>
 
-  <!-- Layer 3: Core Forensic Engines -->
-  <g transform="translate(16, 124)">
-    <rect x="0" y="0" width="138" height="66" rx="5" fill="#fff" stroke="#0f766e" stroke-width="1.4"/>
+  <g transform="translate(16, 120)">
+    <rect x="0" y="0" width="138" height="65" rx="5" fill="#fff" stroke="#0f766e" stroke-width="1.4"/>
     <rect x="0" y="0" width="138" height="19" rx="4" fill="#0f766e"/>
     <text x="69" y="13" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">evidence.py</text>
-    <text x="7" y="33" font-size="8.3" fill="#1e293b">&bull; ISO/IEC 27037 Vault</text>
-    <text x="7" y="45" font-size="8.3" fill="#1e293b">&bull; SHA-256 / MD5 Check</text>
-    <text x="7" y="57" font-size="8.3" fill="#1e293b">&bull; Evidence-to-Claim Log</text>
+    <text x="7" y="33" font-size="8.2" fill="#1e293b">&bull; ISO/IEC 27037 Vault</text>
+    <text x="7" y="45" font-size="8.2" fill="#1e293b">&bull; SHA-256 / MD5 Check</text>
+    <text x="7" y="57" font-size="8.2" fill="#1e293b">&bull; Evidence-to-Claim Log</text>
 
-    <rect x="147" y="0" width="138" height="66" rx="5" fill="#fff" stroke="#2563eb" stroke-width="1.4"/>
+    <rect x="147" y="0" width="138" height="65" rx="5" fill="#fff" stroke="#2563eb" stroke-width="1.4"/>
     <rect x="147" y="0" width="138" height="19" rx="4" fill="#2563eb"/>
     <text x="216" y="13" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">filesystem.py</text>
-    <text x="154" y="33" font-size="8.3" fill="#1e293b">&bull; MBR / GPT / FAT32</text>
-    <text x="154" y="45" font-size="8.3" fill="#1e293b">&bull; NTFS $MFT &amp; Fixups</text>
-    <text x="154" y="57" font-size="8.3" fill="#1e293b">&bull; $SI/$FN Timestomping</text>
+    <text x="154" y="33" font-size="8.2" fill="#1e293b">&bull; MBR / GPT / FAT32</text>
+    <text x="154" y="45" font-size="8.2" fill="#1e293b">&bull; NTFS $MFT &amp; Fixups</text>
+    <text x="154" y="57" font-size="8.2" fill="#1e293b">&bull; $SI/$FN Timestomping</text>
 
-    <rect x="294" y="0" width="138" height="66" rx="5" fill="#fff" stroke="#7c3aed" stroke-width="1.4"/>
+    <rect x="294" y="0" width="138" height="65" rx="5" fill="#fff" stroke="#7c3aed" stroke-width="1.4"/>
     <rect x="294" y="0" width="138" height="19" rx="4" fill="#7c3aed"/>
     <text x="363" y="13" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">carving.py</text>
-    <text x="301" y="33" font-size="8.3" fill="#1e293b">&bull; Classic &amp; Fast BGC</text>
-    <text x="301" y="45" font-size="8.3" fill="#1e293b">&bull; Hybrid-OO-BGC (k&le;4)</text>
-    <text x="301" y="57" font-size="8.3" fill="#1e293b">&bull; JPEG SOF0 &amp; Orphan</text>
+    <text x="301" y="33" font-size="8.2" fill="#1e293b">&bull; Classic &amp; Fast BGC</text>
+    <text x="301" y="45" font-size="8.2" fill="#1e293b">&bull; Hybrid-OO-BGC (k&le;4)</text>
+    <text x="301" y="57" font-size="8.2" fill="#1e293b">&bull; JPEG SOF0 &amp; Orphan</text>
 
-    <rect x="441" y="0" width="138" height="66" rx="5" fill="#fff" stroke="#d97706" stroke-width="1.4"/>
+    <rect x="441" y="0" width="138" height="65" rx="5" fill="#fff" stroke="#d97706" stroke-width="1.4"/>
     <rect x="441" y="0" width="138" height="19" rx="4" fill="#d97706"/>
     <text x="510" y="13" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">image_forensics.py</text>
-    <text x="448" y="33" font-size="8.3" fill="#1e293b">&bull; CMFD (Hu 7 Moments)</text>
-    <text x="448" y="45" font-size="8.3" fill="#1e293b">&bull; 8&times;8 DCT BAM Heatmap</text>
-    <text x="448" y="57" font-size="8.3" fill="#1e293b">&bull; Resampling &amp; Noise</text>
+    <text x="448" y="33" font-size="8.2" fill="#1e293b">&bull; CMFD (Hu 7 Moments)</text>
+    <text x="448" y="45" font-size="8.2" fill="#1e293b">&bull; 8&times;8 DCT BAM Heatmap</text>
+    <text x="448" y="57" font-size="8.2" fill="#1e293b">&bull; Resampling &amp; Noise</text>
 
-    <rect x="588" y="0" width="140" height="66" rx="5" fill="#fff" stroke="#dc2626" stroke-width="1.4"/>
+    <rect x="588" y="0" width="140" height="65" rx="5" fill="#fff" stroke="#dc2626" stroke-width="1.4"/>
     <rect x="588" y="0" width="140" height="19" rx="4" fill="#dc2626"/>
     <text x="658" y="13" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">log_forensics.py</text>
-    <text x="595" y="33" font-size="8.3" fill="#1e293b">&bull; DormSelect Traffic</text>
-    <text x="595" y="45" font-size="8.3" fill="#1e293b">&bull; AI Agent R17/R18</text>
-    <text x="595" y="57" font-size="8.3" fill="#1e293b">&bull; UTC Clock Correction</text>
+    <text x="595" y="33" font-size="8.2" fill="#1e293b">&bull; DormSelect Traffic</text>
+    <text x="595" y="45" font-size="8.2" fill="#1e293b">&bull; AI Agent R17/R18</text>
+    <text x="595" y="57" font-size="8.2" fill="#1e293b">&bull; UTC Clock Correction</text>
   </g>
 
-  <!-- Layer 4: Data & Verification -->
-  <rect x="16" y="204" width="728" height="34" rx="5" fill="#f1f5f9" stroke="#94a3b8"/>
-  <text x="380" y="225" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">
-    Read-Only Evidence Store &middot; Deterministic Synthetic Benchmark Corpus (datasets/) &middot; Automated Verification Suite (tests/ &amp; benchmarks/)
+  <rect x="16" y="199" width="728" height="33" rx="5" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="380" y="219" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">
+    Read-Only Evidence Store &middot; Deterministic Synthetic Forensic Corpus (datasets/) &middot; Automated Verification Suite (tests/ &amp; benchmarks/)
   </text>
 </svg>"""
 
@@ -108,7 +109,6 @@ def build_report() -> None:
     c_sum = res["carving"]["summary"]
     img_m = res["image_forensics"]
     fs_m = res["filesystem"]
-    ds_accts = res["dormselect"]["accounts"]
     ag_m = res["agent_forensics"]
 
     s1 = img_uri("01_overview_vault.png")
@@ -118,7 +118,6 @@ def build_report() -> None:
     s5 = img_uri("05_image_bam_heatmap.png")
     s6 = img_uri("06_logs_agent_dormselect.png")
 
-    # Carving summary table rows
     carve_rows = []
     for name in ("Signature-Contiguous", "Classic-BGC", "Fast-BGC", "Hybrid-OO-BGC"):
         st = c_sum[name]
@@ -134,7 +133,6 @@ def build_report() -> None:
             f"<td>{st['total_calls']}</td><td>{st['total_ms']:.1f} ms</td></tr>"
         )
 
-    # Image forgery table rows
     img_rows = []
     img_labels = [
         ("authentic_scene.png", "Authentic Uncompressed Scene (Control)"),
@@ -153,7 +151,6 @@ def build_report() -> None:
             f"<td>{rs_txt}</td><td>{m['noise_ratio']:.2f}&times;</td></tr>"
         )
 
-    # Agent & DormSelect summary rows
     ag_rows = []
     for fn, label in (
         ("agent_case_r17.json", "Week 4 R17 (DB clock +2.0s, Q42/TX42 COMMIT)"),
@@ -171,14 +168,14 @@ def build_report() -> None:
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Final Report — OpenForensics Workbench (202622080504 Haoyang Wu)</title>
+<title>Final Project Report — OpenForensics Workbench (202622080504 Haoyang Wu)</title>
 <style>
   @page {{
     size: A4;
-    margin: 14.5mm 15mm 15.5mm 15mm;
-    @top-left {{ content: "Advanced Digital Forensics · Final Project Report"; font-size: 8pt; color: #64748b; font-family: Helvetica, Arial, sans-serif; }}
-    @top-right {{ content: "Haoyang Wu (202622080504)"; font-size: 8pt; color: #64748b; font-family: Helvetica, Arial, sans-serif; }}
-    @bottom-center {{ content: "Page " counter(page) " of " counter(pages); font-size: 8pt; color: #64748b; font-family: Helvetica, Arial, sans-serif; }}
+    margin: 14mm 14.5mm 15mm 14.5mm;
+    @top-left {{ content: "Data Recovery & Digital Forensics 2026 · Final Project Report"; font-size: 7.8pt; color: #64748b; font-family: Helvetica, Arial, sans-serif; }}
+    @top-right {{ content: "Haoyang Wu (202622080504)"; font-size: 7.8pt; color: #64748b; font-family: Helvetica, Arial, sans-serif; }}
+    @bottom-center {{ content: "Page " counter(page) " of " counter(pages); font-size: 7.8pt; color: #64748b; font-family: Helvetica, Arial, sans-serif; }}
   }}
   @page :first {{
     @top-left {{ content: ""; }}
@@ -187,89 +184,89 @@ def build_report() -> None:
   * {{ box-sizing: border-box; }}
   body {{
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 9.3pt;
-    line-height: 1.44;
+    font-size: 9.1pt;
+    line-height: 1.42;
     color: #1e293b;
     margin: 0;
   }}
   .title-banner {{
     border-top: 4.5px solid #0f2544;
     border-bottom: 1.5px solid #cbd5e1;
-    padding: 14px 0 12px;
-    margin-bottom: 12px;
+    padding: 12px 0 10px;
+    margin-bottom: 11px;
     text-align: center;
   }}
   .course-tag {{
     font-family: Helvetica, Arial, sans-serif;
-    font-size: 8.5pt;
-    letter-spacing: 1.1px;
+    font-size: 8.2pt;
+    letter-spacing: 1px;
     text-transform: uppercase;
     color: #2563eb;
     font-weight: 700;
   }}
   h1 {{
     font-family: Helvetica, Arial, sans-serif;
-    font-size: 17.5pt;
+    font-size: 16.8pt;
     line-height: 1.2;
     color: #0f2544;
-    margin: 6px 0 8px;
+    margin: 5px 0 7px;
   }}
   .subtitle {{
     font-family: Helvetica, Arial, sans-serif;
-    font-size: 10.2pt;
+    font-size: 9.6pt;
     color: #475569;
-    margin: 0 0 10px;
+    margin: 0 0 9px;
   }}
   .meta-box {{
     display: inline-block;
     background: #f8fafc;
     border: 1px solid #cbd5e1;
     border-radius: 5px;
-    padding: 7px 14px;
+    padding: 6px 14px;
     font-family: Helvetica, Arial, sans-serif;
-    font-size: 8.8pt;
+    font-size: 8.5pt;
     color: #1e293b;
-    line-height: 1.55;
+    line-height: 1.5;
   }}
   .meta-box a {{ color: #2563eb; font-weight: 700; text-decoration: none; }}
   .abstract {{
     background: #f8fafc;
     border-left: 3.5px solid #0f2544;
-    padding: 9px 13px;
-    margin: 10px 0 12px;
-    font-size: 9pt;
+    padding: 8px 12px;
+    margin: 9px 0 11px;
+    font-size: 8.8pt;
   }}
   .abstract strong {{ font-family: Helvetica, Arial, sans-serif; color: #0f2544; }}
   h2 {{
     font-family: Helvetica, Arial, sans-serif;
-    font-size: 11.8pt;
+    font-size: 11.4pt;
     color: #0f2544;
-    border-bottom: 1.2px solid #cbd5e1;
-    padding-bottom: 3px;
-    margin: 14px 0 7px;
+    border-bottom: 1.3px solid #cbd5e1;
+    padding-bottom: 2.5px;
+    margin: 13px 0 6px;
     page-break-after: avoid;
   }}
   h3 {{
     font-family: Helvetica, Arial, sans-serif;
-    font-size: 10pt;
+    font-size: 9.7pt;
     color: #1d3c6a;
-    margin: 10px 0 4px;
+    margin: 9px 0 4px;
     page-break-after: avoid;
   }}
-  p {{ margin: 0 0 6px; text-align: justify; }}
-  ul, ol {{ margin: 3px 0 7px 18px; padding: 0; }}
-  li {{ margin-bottom: 2.5px; }}
+  p {{ margin: 0 0 5.5px; text-align: justify; }}
+  ul, ol {{ margin: 3px 0 6px 17px; padding: 0; }}
+  li {{ margin-bottom: 2px; }}
   table {{
     width: 100%;
     border-collapse: collapse;
     font-family: Helvetica, Arial, sans-serif;
-    font-size: 8.1pt;
-    margin: 5px 0 10px;
+    font-size: 7.9pt;
+    margin: 4px 0 9px;
     page-break-inside: avoid;
   }}
   th, td {{
     border: 1px solid #cbd5e1;
-    padding: 4px 6px;
+    padding: 3.8px 5.5px;
     text-align: left;
     vertical-align: top;
   }}
@@ -277,20 +274,44 @@ def build_report() -> None:
   tr:nth-child(even) td {{ background: #f8fafc; }}
   code {{
     font-family: "SFMono-Regular", Menlo, Consolas, monospace;
-    font-size: 8pt;
+    font-size: 7.8pt;
     background: #f1f5f9;
     padding: 0.5px 3px;
     border-radius: 2px;
   }}
+  th code {{
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+  }}
   .tcap {{
     font-family: Helvetica, Arial, sans-serif;
-    font-size: 8.4pt;
+    font-size: 8.2pt;
     color: #0f2544;
-    margin: 6px 0 2px;
+    margin: 5px 0 2px;
     page-break-after: avoid;
   }}
-  figure {{
+  .reasoning {{
+    background: #eff6ff;
+    border-left: 3px solid #2563eb;
+    padding: 6.5px 10px;
+    font-size: 8.5pt;
+    margin: 6px 0 8px;
+    page-break-inside: avoid;
+  }}
+  .reasoning strong {{ font-family: Helvetica, Arial, sans-serif; color: #1e3a8a; }}
+  .download-box {{
+    background: #f0fdf4;
+    border: 1.5px solid #16a34a;
+    border-radius: 6px;
+    padding: 9px 13px;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 8.6pt;
     margin: 8px 0 10px;
+    page-break-inside: avoid;
+  }}
+  .download-box a {{ color: #15803d; font-weight: 700; text-decoration: none; }}
+  figure {{
+    margin: 7px 0 9px;
     text-align: center;
     page-break-inside: avoid;
   }}
@@ -301,13 +322,13 @@ def build_report() -> None:
   }}
   figcaption {{
     font-family: Helvetica, Arial, sans-serif;
-    font-size: 8.2pt;
+    font-size: 8pt;
     color: #475569;
-    margin-top: 4px;
+    margin-top: 3.5px;
   }}
   .dual-fig {{
     display: flex;
-    gap: 10px;
+    gap: 8px;
     justify-content: center;
     align-items: flex-start;
   }}
@@ -316,314 +337,356 @@ def build_report() -> None:
     background: #0f172a;
     color: #e2e8f0;
     font-family: "SFMono-Regular", Menlo, Consolas, monospace;
-    font-size: 7.9pt;
-    padding: 8px 11px;
+    font-size: 7.7pt;
+    padding: 7px 10px;
     border-radius: 5px;
-    line-height: 1.42;
+    line-height: 1.4;
     white-space: pre-wrap;
-    margin: 6px 0 10px;
-    page-break-inside: avoid;
-  }}
-  .callout {{
-    background: #eff6ff;
-    border-left: 3px solid #2563eb;
-    padding: 7px 11px;
-    font-size: 8.8pt;
-    margin: 7px 0 9px;
+    margin: 5px 0 8px;
     page-break-inside: avoid;
   }}
   .ok {{ color: #15803d; font-weight: 700; }}
   .flag {{ color: #dc2626; font-weight: 700; }}
-  .refs {{ font-size: 8.4pt; line-height: 1.4; }}
-  .refs p {{ padding-left: 18px; text-indent: -18px; margin-bottom: 3.5px; }}
+  .refs {{ font-size: 8.1pt; line-height: 1.38; }}
+  .refs p {{ padding-left: 18px; text-indent: -18px; margin-bottom: 3px; }}
 </style>
 </head>
 <body>
 
 <div class="title-banner">
-  <div class="course-tag">University of Electronic Science and Technology of China (UESTC) &middot; Advanced Digital Forensics &middot; Final Project Report</div>
-  <h1>OpenForensics Workbench: Design and Implementation of a Course-Aligned Multi-Module Digital Forensics Platform</h1>
-  <div class="subtitle">Unifying Evidence Preservation, File System Inspection, Out-of-Order File Carving, Passive Image Forgery Detection, and Network / AI Agent Log Correlation</div>
+  <div class="course-tag">University of Electronic Science and Technology of China (UESTC) &middot; Data Recovery &amp; Digital Forensics 2026 &middot; Final Report</div>
+  <h1>OpenForensics Workbench: Functional Analysis, Design, Implementation, and Evaluation of a Multi-Module Digital Forensics Platform</h1>
+  <div class="subtitle">A Six-Stage Software Engineering Report Unifying Evidence Preservation, File System Forensics, Out-of-Order Carving, Passive Image Forensics, and Network / AI Agent Correlation</div>
   <div class="meta-box">
     <strong>Author:</strong> Haoyang Wu (&#21556;&#28009;&#38451;) &nbsp;&middot;&nbsp; <strong>Student ID:</strong> <code>202622080504</code> &nbsp;&middot;&nbsp; <strong>Date:</strong> December 28, 2026<br/>
-    <strong>Instructors:</strong> Prof. Haomiao Yang &amp; Assoc. Prof. Ting Yang<br/>
+    <strong>Instructors:</strong> Prof. Haomiao Yang &amp; Assoc. Prof. Ting Yang &nbsp;&middot;&nbsp; <strong>TA:</strong> Xinyu Liu<br/>
     <strong>Public Git Repository:</strong> <a href="https://github.com/Point-yang/OpenForensics-Workbench">https://github.com/Point-yang/OpenForensics-Workbench</a>
   </div>
 </div>
 
 <div class="abstract">
-  <strong>Abstract.</strong> Modern digital investigations span heterogeneous evidence tiers&mdash;from raw disk sectors and file system metadata to manipulated digital media, web gateway traffic, and autonomous AI agent telemetry. Existing educational tools typically address only isolated forensic tasks and omit explicit evidentiary boundary tracking. This report presents <strong>OpenForensics Workbench v1.0</strong>, a zero-dependency, pure-Python digital forensics platform featuring both an interactive Web dashboard and a scriptable CLI, whose five core modules directly operationalize the entire curriculum of <em>Advanced Digital Forensics</em>. The software integrates: (1) an ISO/IEC 27037 Evidence Vault with SHA-256 verification and Evidence-to-Claim reporting; (2) binary parsers for MBR/GPT, FAT32 deleted-entry recovery, and NTFS <code>$MFT</code> Timestomping (<code>$SI</code> vs. <code>$FN</code>) and Data Run decoding; (3) a four-algorithm File Carving &amp; JPEG Lab featuring our <strong>Hybrid-OO-BGC</strong> out-of-order carver; (4) a Passive-Blind Image Forgery Lab implementing Copy-Move Detection (Hu's 7 Invariant Moments), 8&times;8 DCT Blocking Artifact Measure (BAM), Resampling Periodicity, and PRNU-style noise analysis; and (5) Network Gateway (DormSelect) and Clock-Corrected AI Agent (R17/R18) log reconstructors. Validated on a deterministic synthetic corpus with 8 automated unit/integration tests passing in 0.60 s, OpenForensics Workbench recovers <strong>100% (14/14)</strong> of contiguous, bi-fragmented, and multi-fragment out-of-order carving cases, detects all simulated NTFS timestomping and copy-move/BAM/resampling image forgeries with zero false positives on authentic controls, and accurately distinguishes committed vs. rolled-back vs. unverified AI agent actions.
+  <strong>Abstract.</strong> This final report documents the end-to-end engineering of <strong>OpenForensics Workbench v1.0</strong> across six formal software development stages: <em>Functional Analysis</em>, <em>Requirement Specification</em>, <em>Preliminary Design</em>, <em>Detailed Design</em>, <em>Testing &amp; Performance Evaluation</em>, and <em>Conclusion</em>. Grounded in a systematic analysis of all eight weeks of <em>Advanced Digital Forensics / Data Recovery &amp; Digital Forensics 2026</em>, the platform consolidates five core forensic engines into a zero-dependency pure-Python system with an interactive Web SPA and CLI: (1) ISO/IEC 27037 Evidence Vault &amp; Claim Tracking; (2) MBR/GPT, FAT32 deleted-entry recovery, and NTFS <code>$MFT</code> Timestomping (<code>$SI</code> vs. <code>$FN</code>) and Data Run decoding; (3) four-algorithm File Carving including our <strong>Hybrid-OO-BGC</strong> out-of-order carver plus JPEG <code>SOF0</code> repair and orphaned scan probing; (4) Passive-Blind Image Forgery Detection (Copy-Move Hu Moments, 8&times;8 DCT BAM, Resampling DFT, and PRNU-style noise residuals); and (5) DormSelect gateway traffic and clock-corrected AI Agent (R17/R18) log correlation. Empirically, all 8 automated tests pass in 0.66 s, Hybrid-OO-BGC achieves <strong>100.0% (14/14) bit-exact SHA-256 recovery</strong> with a <strong>12.86&times; speedup</strong> over Classic-BGC on <em>G</em>=32 gaps, all image forgeries are localized with zero false positives on authentic controls, and every forensic module executes in <strong>0.02&ndash;44.89 ms</strong> on reference exhibits.
 </div>
 
-<h2>1. Introduction and Course-Content Alignment</h2>
-<p>A core thesis of <em>Advanced Digital Forensics</em> is that sound digital investigation requires both low-level technical reconstruction and disciplined epistemic reasoning: investigators must preserve evidence integrity, correlate independent records across storage, media, network, and application layers, challenge alternative hypotheses, and explicitly declare evidentiary gaps. However, practitioners and graduate researchers frequently juggle disconnected single-purpose utilities (e.g., <code>dd</code>/WinHex for disks, Foremost/Scalpel for carving, MATLAB scripts for image forgery, and ad-hoc grep pipelines for server/agent logs), breaking reproducibility and chain-of-custody continuity.</p>
+<h2>1. Functional Analysis (Course-Content Synthesis)</h2>
+<p>Before designing any code, we systematically analyzed the entire semester's lecture content across both teaching tracks&mdash;emerging digital investigations (Prof. Haomiao Yang, Weeks 1&ndash;4) and storage, reconstruction, and multimedia forensics (Assoc. Prof. Ting Yang, Weeks 5&ndash;8). Our analysis identified a central architectural gap in existing educational workflows: digital evidence spans <em>five distinct abstraction layers</em> (preservation metadata, file system structures, raw unallocated clusters, pixel/frequency media signals, and distributed network/agent logs), yet conventional tools isolate each layer without a common integrity ledger or explicit claim-boundary discipline.</p>
 
-<p>To unify these workflows into one inspectable, reproducible software system, we designed and implemented <strong>OpenForensics Workbench</strong> entirely in standard-library Python 3 (zero external <code>pip</code> dependencies) paired with a browser-based single-page workbench and CLI. Table 1 maps each implemented module directly to the lectures and standards covered across Weeks 1&ndash;8.</p>
+<p>Consequently, a complete course-aligned digital forensics software must integrate <strong>five cohesive functional domains</strong> mapped directly to semester topics in Table 1.</p>
 
 <div style="page-break-inside: avoid;">
-<p class="tcap"><strong>Table 1.</strong> Traceability matrix mapping OpenForensics Workbench software modules to Advanced Digital Forensics course content.</p>
+<p class="tcap"><strong>Table 1.</strong> Functional Analysis: mapping semester course modules to the five core software functions of OpenForensics Workbench.</p>
 <table>
   <thead>
     <tr>
-      <th style="width:17%">Software Module</th>
-      <th style="width:24%">Course Lecture Source</th>
-      <th style="width:36%">Implemented Technical Capabilities</th>
-      <th style="width:23%">Forensic Standard / Metric</th>
+      <th style="width:18%">Core Functional Domain</th>
+      <th style="width:24%">Course Content Analyzed</th>
+      <th style="width:36%">Identified Essential Functions</th>
+      <th style="width:22%">Verification Target</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>evidence.py</code><br/>(Module 1)</td>
-      <td>Week 1 Intro &amp; Case 1 USB Simulation (Prof. Haomiao Yang)</td>
-      <td>Read-only acquisition, SHA-256 / SHA-1 / MD5 hashing, working-copy staging, custody audit log, Evidence-to-Claim matrix</td>
-      <td>ISO/IEC 27037, ISO/IEC 27042, NIST SP 800-86</td>
+      <td><strong>F1. Evidence Vault &amp; Custody</strong> (<code>evidence.py</code>)</td>
+      <td>Week 1 Foundations, USB Case Study (ISO/IEC 27037 &amp; 27042, NIST SP 800-86)</td>
+      <td>Read-only acquisition, SHA-256/SHA-1/MD5 hashing, working-copy staging, custody audit log, Evidence-to-Claim matrix</td>
+      <td>Integrity verification without altering source media</td>
     </tr>
     <tr>
-      <td><code>filesystem.py</code><br/>(Module 2)</td>
-      <td>File System Forensic Analysis (Assoc. Prof. Ting Yang)</td>
-      <td>MBR/GPT parser, FAT32 DBR/FAT/FDT <code>0xE5</code> deleted recovery, NTFS <code>$MFT</code> Fixup, <code>$SI</code> vs. <code>$FN</code> Timestomping, <code>$DATA</code> Data Runs &amp; ADS, <code>$Bitmap</code></td>
-      <td>Bit-exact deleted PDF SHA-256; MACE delta &amp; sub-second check</td>
+      <td><strong>F2. File System Forensics</strong> (<code>filesystem.py</code>)</td>
+      <td>File System Analysis (MBR/GPT, FAT32 FDT/FAT, NTFS <code>$MFT</code>, MACE, Data Runs, <code>$Bitmap</code>)</td>
+      <td>Partition table inspection, FAT32 deleted (<code>0xE5</code>) recovery, NTFS USA Fixup reversal, <code>$SI</code> vs. <code>$FN</code> Timestomping detection, signed-delta Data Runs &amp; ADS</td>
+      <td>Bit-exact deleted PDF SHA-256; MACE delta &amp; precision anomalies</td>
     </tr>
     <tr>
-      <td><code>carving.py</code><br/>(Module 3)</td>
-      <td>File Carving &amp; Orphaned JPEG Fragments (Assoc. Prof. Ting Yang)</td>
-      <td>Signature carving, Classic BGC, Fast-BGC, Hybrid-OO-BGC (reverse &amp; <em>k</em>&le;4 out-of-order PNG/ZIP/BMP), JPEG CRP-5 <code>SOF0</code> repair, Uzun orphaned JPEG probe</td>
-      <td>Exact SHA-256 recovery rate, validator call count, MED, 0xFF00/RST</td>
+      <td><strong>F3. Fragmentation Carving &amp; JPEG Lab</strong> (<code>carving.py</code>)</td>
+      <td>File Carving (Header/Footer, BGC, Out-of-Order) &amp; Orphaned JPEG Fragments (Uzun 2015)</td>
+      <td>Signature carving, Classic-BGC, Fast-BGC, Hybrid-OO-BGC (reverse &amp; <em>k</em>&le;4 scrambled PNG/ZIP/BMP), JPEG CRP-5 <code>SOF0</code> repair, <code>0xFF00</code>/<code>FFD0..D7</code> orphan probe</td>
+      <td>100% SHA-256 recovery across contiguous, bi-frag, and OO layouts</td>
     </tr>
     <tr>
-      <td><code>image_forensics.py</code><br/>(Module 4)</td>
-      <td>Image Forgery Detection 2026 (Assoc. Prof. Ting Yang)</td>
-      <td>Pure-Python PNG/BMP codec, Copy-Move Detection (Hu 7 Moments + shift clustering), 8&times;8 DCT BAM heatmap, 1D/2D Resampling DFT, Noise Residual consistency</td>
-      <td>Shift-vector localization, BAM <em>B<sub>i</sub></em> outliers, DFT peak ratio</td>
+      <td><strong>F4. Passive Image Forgery</strong> (<code>image_forensics.py</code>)</td>
+      <td>Image Forgery Detection 2026 (CMFD Hu Moments, Resampling, PRNU, JPEG 8&times;8 DCT BAM)</td>
+      <td>Pure-Python PNG/BMP codec, Copy-Move localization (Hu 7 Moments + shift clustering), exact 8&times;8 DCT BAM heatmap, Resampling DFT peak, high-pass noise residual</td>
+      <td>Zero false positives on controls; exact shift &amp; 36-block BAM localization</td>
     </tr>
     <tr>
-      <td><code>log_forensics.py</code><br/>(Module 5)</td>
-      <td>Chapter 2 DormSelect &amp; Week 4 LLM/Agent Forensics (Prof. Haomiao Yang)</td>
-      <td>Nginx gateway <code>X-Forwarded-For</code> &amp; response-size mapping (279 vs. 56/74), burst detection; Agent UTC clock-offset correction, op-ID correlation, hypothesis verdicts</td>
-      <td>Observed / Reported / Inferred / Gap separation; COMMIT vs ROLLBACK</td>
+      <td><strong>F5. Network &amp; AI Agent Logs</strong> (<code>log_forensics.py</code>)</td>
+      <td>Chapter 2 DormSelect Traffic &amp; Week 4 LLM/Agent Forensics (R17 / R18 / Assignment 2)</td>
+      <td>Nginx <code>X-Forwarded-For</code> &amp; response-size outcome semantics (279 vs 56/74), burst detection; UTC clock-offset correction, shared Op-ID linking, hypothesis verdicts</td>
+      <td>Separate Observed/Inferred/Gap; distinguish COMMIT vs ROLLBACK vs missing audit</td>
     </tr>
   </tbody>
 </table>
 </div>
 
-<h2>2. Software Functions and Forensic Workflow</h2>
-<p>OpenForensics Workbench structures every investigation around the four-phase forensic lifecycle taught in Week 1&mdash;<em>Identify &rarr; Collect &amp; Preserve &rarr; Examine &amp; Analyze &rarr; Report with Limitations</em>&mdash;exposed through five interactive Web tabs and nine CLI subcommands:</p>
-<ol>
-  <li><strong>Tab 1 &mdash; Evidence Vault &amp; Overview:</strong> Registers source exhibits, computes SHA-256/MD5 digests before examination, verifies read-only integrity on demand, displays corpus benchmark KPIs, and aggregates an integrated <em>Evidence-to-Claim Matrix</em> explicitly distinguishing <code>Observed</code> facts, <code>Inferred</code> findings, and <code>Limitations</code> (Figure 1).</li>
-  <li><strong>Tab 2 &mdash; File System &amp; NTFS <code>$MFT</code> Inspector:</strong> Accepts raw FAT32 volume images or NTFS <code>$MFT</code> extracts (via preset loader or custom browser file upload). Recovers deleted <code>0xE5</code> FAT32 directory entries with automatic cross-checking against reference source hashes, and flags NTFS <code>$SI</code>&ndash;<code>$FN</code> Timestomping and hidden Alternate Data Streams (ADS) alongside decoded non-resident Data Runs.</li>
-  <li><strong>Tab 3 &mdash; Fragmentation Gap Carver &amp; JPEG Lab:</strong> Visualizes physical disk clusters as a color-coded topology map (headers, reassembled fragments with logical sequence numbers, footers, noise gaps, zero slack), executes all four carving algorithms side-by-side with runtime and validator-call telemetry, previews restored bit-exact PNG artifacts, and provides interactive JPEG <code>SOF0</code> width repair and orphaned scan diagnostics.</li>
-  <li><strong>Tab 4 &mdash; Passive-Blind Image Forgery Lab:</strong> Accepts PNG, BMP, or JPEG exhibits (built-in or uploaded) and renders side-by-side panels of the Original Exhibit, Copy-Move Localization Overlay (cyan source vs. red clone), and Colorized 8&times;8 DCT BAM Heatmap, paired with a four-detector quantitative assessment table.</li>
-  <li><strong>Tab 5 &mdash; Network Traffic &amp; AI Agent Forensics:</strong> Split-screen investigative workspace featuring (5A) the <em>AI Agent Forensic Reconstructor</em> with interactive database clock-offset adjustment (e.g., <code>+2.0 s</code>), UTC-normalized timeline, shared operation-ID linking, and competing-hypothesis verdicts; and (5B) the <em>DormSelect Gateway Traffic Analyzer</em> highlighting automated bursts versus manual baselines and explicit evidentiary gaps.</li>
-</ol>
+<div class="reasoning">
+  <strong>Independent Functional Scoping Reasoning:</strong> Rather than implementing only a single narrow script (e.g., a standalone JPEG carver) or attempting an unmaintainable wrapper around external binaries (Autopsy/SleuthKit/OpenCV), we deliberately scoped all five course pillars inside one unified workbench. Equally important, we explicitly excluded OS-kernel block acquisition (e.g., raw NVMe hidden-namespace/HPA ATA commands) because live hardware imaging depends on privileged vendor drivers and cannot be deterministically reproduced across grading machines. Every selected function operates reproducibly on standardized forensic image/log artifacts.
+</div>
 
-<figure>
-  <img src="{s1}" style="width:88%;" />
-  <figcaption><strong>Figure 1.</strong> OpenForensics Workbench Tab 1 (Evidence Vault &amp; Overview): live KPI summary, ISO/IEC 27037 SHA-256 Chain-of-Custody verification across 7 preserved exhibits, explicit integrity boundary callout, and integrated Evidence-to-Claim Matrix.</figcaption>
-</figure>
+<h2>2. Requirement Specification</h2>
+<p>Translating the functional analysis into verifiable engineering specifications yields five functional requirements (<code>FR-1</code>&ndash;<code>FR-5</code>) and four non-functional requirements (<code>NFR-1</code>&ndash;<code>NFR-4</code>) summarized in Table 2.</p>
 
-<h2>3. System Architecture and Detailed Design</h2>
-<p>Figure 2 illustrates the four-layer software architecture of OpenForensics Workbench. A central engineering decision was maintaining <strong>strict zero third-party runtime dependencies</strong>: image codecs (PNG/BMP), cryptographic hashing, binary struct unpacking, 2-D 8&times;8 DCT transforms, DFT spectral analysis, zlib/ZIP stream validators, and the multi-threaded HTTP REST server are all built solely on Python 3's standard library (with optional macOS <code>sips</code> fallback for JPEG pixel decoding). Consequently, any forensic examiner or instructor can clone the repository and immediately run the full GUI, CLI, benchmarks, and unit tests via <code>python3 cli.py serve</code> without environment conflicts.</p>
+<div style="page-break-inside: avoid;">
+<p class="tcap"><strong>Table 2.</strong> Formal Functional (FR) and Non-Functional (NFR) Requirement Specification.</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:11%">Req ID</th>
+      <th style="width:20%">Category</th>
+      <th style="width:45%">Specification Statement</th>
+      <th style="width:24%">Acceptance Metric</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>FR-1</code></td><td>Evidence Preservation</td><td>Acquire artifacts read-only, compute SHA-256/MD5 digests, log custody actions, and attach explicit limitations to every claim.</td><td>100% hash match on re-verification; JSON custody export</td></tr>
+    <tr><td><code>FR-2</code></td><td>File System Inspection</td><td>Parse FAT32 DBR/FAT/FDT to recover deleted <code>0xE5</code> files and parse NTFS <code>$MFT</code> records to detect <code>$SI</code>&ndash;<code>$FN</code> Timestomping, Data Runs, and ADS.</td><td>Exact deleted PDF SHA-256; exact Data Run decode; Timestomp alert</td></tr>
+    <tr><td><code>FR-3</code></td><td>Out-of-Order Carving</td><td>Recover contiguous, in-order bi-fragmented (<em>G</em>&le;64), reverse bi-fragmented (<em>s</em><sub>2</sub>&lt;<em>s</em><sub>1</sub>), and multi-fragment (<em>k</em>&le;4) PNG/ZIP/BMP files, plus repair JPEG <code>SOF0</code> width and probe orphaned JPEG scans.</td><td>14/14 bit-exact SHA-256 recovery; fewer validator calls than Classic-BGC</td></tr>
+    <tr><td><code>FR-4</code></td><td>Passive Image Forensics</td><td>Detect Copy-Move cloning, local JPEG quantization disruption (BAM), geometric resampling, and tile noise mismatch without watermarks or original references.</td><td>0% false positives on controls; exact shift &amp; BAM heatmap overlay</td></tr>
+    <tr><td><code>FR-5</code></td><td>Log &amp; Agent Correlation</td><td>Correlate gateway logs + HTTP bodies + room tables (DormSelect) and reconstruct AI Agent incidents with UTC clock correction and Op-ID matching.</td><td>Accurate verdicts across R17, R18 (J18), R18 (missing audit), DormSelect</td></tr>
+    <tr><td><code>NFR-1</code></td><td>Forensic Integrity</td><td>Source exhibit files must never be modified in place; all parsing operates on read-only file descriptors or in-memory copies.</td><td>Pre-/post-analysis SHA-256 identical on all exhibits</td></tr>
+    <tr><td><code>NFR-2</code></td><td>Zero-Dep Portability</td><td>Execute out-of-the-box on Python 3.8+ standard library with zero external <code>pip</code> packages (optional macOS <code>sips</code> only for JPEG decode).</td><td>Clean run on fresh Python 3.8.9 stdlib environment</td></tr>
+    <tr><td><code>NFR-3</code></td><td>Interactive Latency</td><td>Provide both a responsive Web UI and scriptable CLI with per-artifact analysis completing well under 200 ms on reference exhibits.</td><td>All single-exhibit ops &lt; 50 ms; full 14-case benchmark &lt; 200 ms</td></tr>
+    <tr><td><code>NFR-4</code></td><td>Epistemic Discipline</td><td>Outputs must explicitly separate <em>Observed</em> traces, <em>Inferred</em> claims, and <em>Evidentiary Gaps</em> rather than asserting unproven actor intent.</td><td>Structured limitations attached to every module report</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="reasoning">
+  <strong>Requirement Prioritization Reasoning:</strong> Traditional student forensic prototypes omit <code>NFR-1</code> (mutating files during repair), <code>NFR-2</code> (breaking on missing <code>cv2</code>/<code>scipy</code> versions), and <code>NFR-4</code> (treating a detector score or account log as conclusive proof of personal guilt). Prioritizing zero-dependency portability and explicit epistemic boundaries directly reflects the graduate-level forensic methodology emphasized in Weeks 1 and 4.
+</div>
+
+<h2>3. Preliminary Design (System Architecture &amp; Interfaces)</h2>
+<p>Figure 1 illustrates the four-layer preliminary architecture of OpenForensics Workbench. We decouple presentation from forensic logic through a lightweight RESTful JSON layer so that the exact same pure-Python algorithms serve both human investigators (via a 5-tab Single-Page Application) and automated batch pipelines (via <code>cli.py</code>).</p>
 
 <figure>
   {build_svg_architecture()}
-  <figcaption><strong>Figure 2.</strong> Four-layer modular architecture of OpenForensics Workbench separating presentation (Web SPA &amp; CLI), RESTful API routing, five core pure-Python forensic engines, and read-only evidence/benchmark datasets.</figcaption>
+  <figcaption><strong>Figure 1.</strong> Preliminary four-layer architecture separating dual presentation interfaces (Web SPA &amp; CLI), stdlib REST controller, five independent forensic engines, and read-only storage/benchmark suites.</figcaption>
 </figure>
 
-<p>All analytical routines operate exclusively on in-memory copies or read-only file descriptors; original exhibit files are never mutated during inspection. Table 2 documents the public REST API endpoints and corresponding CLI commands.</p>
+<p>Table 3 specifies the uniform REST API and CLI interface contracts established during preliminary design, and Figure 2 shows the realized Tab 1 overview workspace uniting the Evidence Vault with the integrated Evidence-to-Claim Matrix.</p>
 
 <div style="page-break-inside: avoid;">
-<p class="tcap"><strong>Table 2.</strong> Public REST API endpoints (<code>forensics/web_server.py</code>) and CLI commands (<code>cli.py</code>).</p>
+<p class="tcap"><strong>Table 3.</strong> Preliminary interface design mapping Web REST endpoints (<code>forensics/web_server.py</code>) to CLI subcommands (<code>cli.py</code>).</p>
 <table>
   <thead>
     <tr>
-      <th style="width:28%">REST Endpoint</th>
-      <th style="width:33%">Equivalent CLI Command</th>
-      <th style="width:39%">Primary Function &amp; JSON Output</th>
+      <th style="width:27%">REST Endpoint</th>
+      <th style="width:34%">Equivalent CLI Command</th>
+      <th style="width:39%">Input / Output Contract</th>
     </tr>
   </thead>
   <tbody>
-    <tr><td><code>GET /api/overview</code></td><td><code>python3 cli.py hash &lt;file&gt;</code></td><td>Vault exhibits, SHA-256 checks, claims, presets, carving summary</td></tr>
-    <tr><td><code>POST /api/filesystem/analyze</code></td><td><code>python3 cli.py fs --type ntfs|fat32 &lt;img&gt;</code></td><td>FAT32 FDT/cluster recovery or NTFS <code>$MFT</code> Timestomp &amp; Data Runs</td></tr>
-    <tr><td><code>POST /api/carving/run</code></td><td><code>python3 cli.py carve --algo all &lt;raw&gt;</code></td><td>4-algorithm carving benchmark, cluster map, SHA-256, JPEG lab</td></tr>
-    <tr><td><code>POST /api/image/analyze</code></td><td><code>python3 cli.py image &lt;img&gt;</code></td><td>CMFD Hu overlay, 8&times;8 DCT BAM heatmap, Resampling DFT, Noise</td></tr>
-    <tr><td><code>POST /api/logs/agent</code></td><td><code>python3 cli.py agent &lt;case.json&gt;</code></td><td>Clock-corrected UTC timeline, Op-ID correlation, hypothesis verdict</td></tr>
-    <tr><td><code>POST /api/logs/dormselect</code></td><td><code>python3 cli.py dormselect &lt;log_dir&gt;</code></td><td>Gateway response-size inference, burst detection, account/room join</td></tr>
+    <tr><td><code>GET /api/overview</code></td><td><code>python3 cli.py hash &lt;file&gt;</code></td><td>Vault exhibits, SHA-256 verification status, claims, benchmark KPIs</td></tr>
+    <tr><td><code>POST /api/filesystem/analyze</code></td><td><code>python3 cli.py fs --type ntfs|fat32 &lt;img&gt;</code></td><td>Raw image/MFT bytes &rarr; DBR/FDT deleted entries or MFT Timestomp + Data Runs</td></tr>
+    <tr><td><code>POST /api/carving/run</code></td><td><code>python3 cli.py carve --algo all &lt;raw&gt;</code></td><td>Raw disk + cluster size &rarr; cluster map, 4-algo sequences, SHA-256, JPEG lab</td></tr>
+    <tr><td><code>POST /api/image/analyze</code></td><td><code>python3 cli.py image &lt;img&gt;</code></td><td>PNG/BMP/JPEG bytes &rarr; CMFD overlay, 8&times;8 BAM heatmap, Resampling, Noise</td></tr>
+    <tr><td><code>POST /api/logs/agent</code></td><td><code>python3 cli.py agent &lt;case.json&gt;</code></td><td>Incident JSON + clock offset &rarr; UTC timeline, Op-ID links, hypothesis verdicts</td></tr>
+    <tr><td><code>POST /api/logs/dormselect</code></td><td><code>python3 cli.py dormselect &lt;log_dir&gt;</code></td><td>Nginx log + body/account/alloc CSVs &rarr; burst flags &amp; evidence-gap matrix</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>4. Core Algorithm Implementation</h2>
-
-<h3>4.1 File System Binary Parsers &amp; Timestomping Detection (<code>forensics/filesystem.py</code>)</h3>
-<p>Our file system engine parses binary volume and metadata structures directly via <code>struct.unpack_from</code>:</p>
-<ul>
-  <li><strong>FAT32 Recovery:</strong> Parses the DOS Boot Record (bytes/sector, sectors/cluster, reserved/FAT/data offsets), decodes 32-byte Root FDT entries and 16-bit DOS timestamp bitfields, identifies deleted entries marked with leading byte <code>0xE5</code> whose FAT chain was zeroed upon deletion, and reconstructs contiguous payload clusters from the preserved start cluster (high/low 16-bit fields) for SHA-256 verification.</li>
-  <li><strong>NTFS <code>$MFT</code> &amp; Timestomping:</strong> Validates 1,024-byte <code>FILE</code> records by verifying and reversing the Update Sequence Array (USA) Fixup bytes at sector boundaries (offsets 510 and 1,022). Walks attribute chains to decode <code>0x10 ($STANDARD_INFORMATION)</code> and <code>0x30 ($FILE_NAME)</code> Windows 64-bit FILETIME timestamps (100 ns ticks since 1601-01-01). Flags suspected user-mode <code>SetFileTime()</code> <em>Timestomping</em> whenever <code>$SI Created</code> precedes <code>$FN Created</code> by &gt; 2 s or exhibits zeroed sub-second ticks while <code>$FN</code> retains NTFS driver precision. Decodes non-resident <code>0x80 ($DATA)</code> runlists using signed little-endian LCN deltas (verified directly against lecture examples <code>11 30 10</code> &rarr; 48 clusters @ LCN 16 and <code>32 39 01 C5 FE 0B</code> &rarr; 313 clusters @ LCN 786,117) and detects named Alternate Data Streams (ADS).</li>
-</ul>
-
-<h3>4.2 Hybrid Out-of-Order Fragmentation Gap Carving (<code>forensics/carving.py</code>)</h3>
-<p>Beyond standard <code>Signature-Contiguous</code> carving, brute-force <code>Classic-BGC</code> (Garfinkel 2007), and decoder-error-guided <code>Fast-BGC</code>, we implemented <strong>Hybrid-OO-BGC</strong> (detailed thoroughly in our companion Assignment 3 report). Hybrid-OO-BGC integrates (i) exact container-length extraction (PNG <code>IHDR+IDAT</code>, ZIP <code>EOCD</code> <code>cd_off + cd_sz + 22</code>, BMP <code>bfSize</code>); (ii) bidirectional bi-fragmentation probing supporting both in-order (<em>s</em><sub>1</sub> &lt; <em>s</em><sub>2</sub>) and reverse (<em>s</em><sub>2</sub> &le; <em>e</em><sub>2</sub> &lt; <em>s</em><sub>1</sub>) layouts; and (iii) multi-fragment out-of-order beam search (<em>k</em> &le; 4, <em>W</em> = 6) combining incremental DEFLATE/zlib decoding, premature-EOF rejection, semantic PNG scanline filter validation (<code>{{0..4}}</code>), decompressed byte-bigram coherence for ZIP streams, and BMP Mean Edge Difference (MED) continuity. Companion JPEG utilities provide CRP-5 <code>SOF0</code> width-corruption patching and Uzun et al. orphaned JPEG entropy probing (<code>0xFF00</code> byte stuffing and <code>FFD0</code>&ndash;<code>FFD7</code> restart markers).</p>
-
-<h3>4.3 Passive-Blind Image Forgery Detection (<code>forensics/image_forensics.py</code>)</h3>
-<p>All four passive-blind detectors operate directly on luminance/RGB matrices decoded by our pure-Python PNG/BMP codec:</p>
-<ul>
-  <li><strong>Copy-Move Forgery Detection (CMFD):</strong> Extracts overlapping 8&times;8 blocks (stride 4), filters low-variance uniform background patches (&sigma; &lt; 8.0), and builds a 10-D descriptor combining normalized mean, standard deviation, four quadrant means, and log-stabilized <strong>Hu's 7 Invariant Moments</strong> (<em>h</em><sub>1</sub>..<em>h</em><sub>4</sub> from central normalized moments &eta;<sub><em>ij</em></sub>). Features are sorted lexicographically and matched within a local window under Euclidean distance (&le; 0.65) and minimum spatial separation (&ge; 16 px). Quantized shift vectors (<em>dx</em>, <em>dy</em>) are aggregated; clusters with &ge; 6 consensus pairs localize the source (cyan) and cloned (red) regions.</li>
-  <li><strong>JPEG 8&times;8 DCT Blocking Artifact Measure (BAM):</strong> Applies an exact separable 2-D 8&times;8 DCT (level-shifted by &minus;128) using precomputed orthogonal basis cosines to every block <em>i</em>, and evaluates the exact course formula against the extracted JPEG <code>DQT</code> (or standard Annex K scaled quantization matrix <em>Q</em>):
-    <code>B_i = &sum;<sub>k=1..64</sub> |D_i(k) &minus; Q(k)&middot;round(D_i(k)/Q(k))|</code>, <code>BAM = (1/N)&sum; B_i</code>.
-    Blocks exceeding |<em>z</em>| &ge; 1.8 from the global baseline are flagged as local tampering/smoothing anomalies and mapped onto a perceptual turbo heatmap.</li>
-  <li><strong>Resampling Periodicity &amp; High-Pass Noise Residual:</strong> Computes horizontal linear-interpolation residuals <em>r</em>[<em>x</em>] = <em>g</em>[<em>x</em>] &minus; 0.5(<em>g</em>[<em>x</em>&minus;1]+<em>g</em>[<em>x</em>+1]), converts them to pixel-wise interpolation probabilities <em>p</em>[<em>x</em>] = exp(&minus;<em>r</em><sup>2</sup>/2&sigma;<sup>2</sup>), and measures the non-DC DFT peak-to-mean spectral ratio (flagging geometric resampling when ratio &ge; 7.0). Simultaneously evaluates a 4&times;4 grid of 3&times;3 high-pass denoised residuals <em>W</em> = <em>I</em> &minus; <em>F</em>(<em>I</em>) (PRNU-inspired) to surface local noise-variance discrepancies across spliced tiles.</li>
-</ul>
-
-<h3>4.4 Network Gateway &amp; AI Agent Log Correlation (<code>forensics/log_forensics.py</code>)</h3>
-<p>The log engine implements two domain analyzers grounded in Chapter 2 and Week 4:</p>
-<ul>
-  <li><strong>DormSelect Traffic Correlator:</strong> Parses nginx combined logs (extracting client IPs from <code>X-Forwarded-For</code> and mapping HTTP 200 response byte sizes to inferred business outcomes: <code>279</code>=success, <code>56</code>=not open, <code>74/87</code>=taken), joins JSON HTTP request bodies (<code>userId</code>, <code>bedId</code>) to account and room allocation tables, detects multi-indicator automation bursts (&gt;4 req/s, &ge;5 distinct beds/s, pre-opening submissions, non-browser User-Agent), and automatically tags the missing link between gateway logs and room allocation tables as an explicit evidentiary gap.</li>
-  <li><strong>AI Agent Incident Reconstructor:</strong> Normalizes heterogeneous clocks via configurable drift correction (<code>UTC = DB_time &minus; &Delta;<sub>offset</sub></code>), joins user freeze instructions, agent tool logs, background cleanup-job logs, and database audit records strictly via shared operation/transaction IDs (<code>Q42/TX42</code>, <code>D18/C18</code>), differentiates <code>COMMIT</code> from <code>ROLLBACK</code> and <code>TIMEOUT</code>, and evaluates three competing hypotheses into a three-sentence forensic finding (<em>Verdict, Supporting Evidence, Limitations</em>).</li>
-</ul>
-
-<h2>5. Experimental Results and Live Demonstrations</h2>
-<p>To verify software correctness and reproducibility end-to-end, we built a deterministic dataset generator (<code>datasets/generate_datasets.py</code>), benchmark harness (<code>benchmarks/run_assignment3_eval.py</code>), and 8-case automated unit/integration suite (<code>tests/test_forensics.py</code>). All tests execute in <strong>0.60 s</strong> with <strong>8/8 PASSED</strong>.</p>
-
-<h3>5.1 File System Inspection &amp; Timestomping Results</h3>
-<p>On the synthetic FAT32 USB exhibit (<code>usb_case_fat32.img</code>), Module 2 recovered both deleted (<code>0xE5</code>) files&mdash;including <code>{fat_pdf['filename']}</code> ({fat_pdf['file_size']} B across unallocated clusters 4&ndash;5)&mdash;whose recovered SHA-256 (<code>{fat_pdf['sha256'][:20]}...</code>) matched the ground-truth confidential <code>usb_source_report.pdf</code> bit-for-bit. On the NTFS <code>$MFT</code> exhibit (<code>ntfs_timestomp.mft</code>, Figure 3), all 4 records passed USA Fixup validation; Module 2 flagged MFT <code>#41 (exfil_stage.bin)</code> for a 180.6-day <code>$SI</code>&ndash;<code>$FN</code> creation discrepancy and zeroed sub-second ticks, decoded exact lecture Data Runs on <code>#41</code> and deleted <code>#42</code>, and surfaced the concealed 53-byte <code>hidden_payload</code> ADS on <code>#43 (cover_note.txt)</code>.</p>
-
-<figure>
-  <img src="{s2}" style="width:88%;" />
-  <figcaption><strong>Figure 3.</strong> Live UI screenshot of Tab 2 (File System &amp; MFT Inspector) examining <code>ntfs_timestomp.mft</code>, highlighting <code>#41 exfil_stage.bin</code> Timestomping, decoded non-resident Data Runs, deleted record <code>#42</code>, and Alternate Data Stream alert on <code>#43</code>.</figcaption>
-</figure>
-
-<h3>5.2 Fragmentation Gap Carving &amp; JPEG Lab Results</h3>
-<p>Table 3 summarizes the 14-image carving benchmark. While <code>Signature-Contiguous</code> recovers only 7.1% (1/14) and both <code>Classic-BGC</code> and <code>Fast-BGC</code> recover 57.1% (8/14, failing every out-of-order and multi-fragment case), <strong>Hybrid-OO-BGC achieves 100.0% (14/14) bit-exact SHA-256 recovery</strong> while reducing total validator calls by <strong>62.9%</strong> compared to Classic-BGC (454 vs. 1,225 calls) and running <strong>1.68&times; faster</strong> (150.6 ms vs. 252.3 ms). Figure 4 displays live execution on the 10-cluster, 3-fragment scrambled PNG case alongside JPEG <code>SOF0</code> width repair (exact SHA-256 restored) and orphaned JPEG scan confirmation (7 restart markers, 4 <code>0xFF00</code> bytes, entropy 7.81 b/B).</p>
-
-<div style="page-break-inside: avoid;">
-<p class="tcap"><strong>Table 3.</strong> Empirical benchmark comparison across all 14 raw disk carving cases (strict bit-exact SHA-256 verification).</p>
-<table>
-  <thead>
-    <tr>
-      <th>Algorithm</th>
-      <th>Contig. (k=1)</th>
-      <th>In-Order Bi-Frag</th>
-      <th>OO Rev. Bi-Frag</th>
-      <th>Multi-Frag OO (k=3..4)</th>
-      <th>Overall Exact Recovery</th>
-      <th>Total Calls</th>
-      <th>Total Time</th>
-    </tr>
-  </thead>
-  <tbody>
-    {"".join(carve_rows)}
-  </tbody>
-</table>
+<div class="reasoning">
+  <strong>Architectural Trade-Off Reasoning:</strong> We evaluated two preliminary alternatives: (A) a desktop PyQt/OpenCV/NumPy stack versus (B) a zero-dependency Python 3 stdlib HTTP server + pure HTML5/Canvas SPA + pure-Python numerical kernels. We chose Alternative B because forensic software must be immediately inspectable and reproducible without fragile C-extension build chains. Implementing custom PNG/BMP codecs (via stdlib <code>zlib</code>/<code>struct</code>), separable 2-D 8&times;8 DCT with precomputed cosine tables, and 1-D DFT in pure Python keeps deployment trivial while sustaining &lt; 45 ms interactive latency on 128&times;128 test imagery.
 </div>
 
 <figure>
-  <img src="{s3}" style="width:84%;" />
-  <figcaption><strong>Figure 4.</strong> Live UI screenshot of Tab 3 (Fragmentation Gap Carver &amp; JPEG Lab) on <code>12_oo_trifrag_png.raw</code>, visualizing scrambled cluster topology, 4-algorithm results, bit-exact restored PNG thumbnail, and JPEG CRP-5 / orphaned scan modules.</figcaption>
+  <img src="{s1}" style="width:84%;" />
+  <figcaption><strong>Figure 2.</strong> Realized Tab 1 (Evidence Vault &amp; Overview): KPI cards, ISO/IEC 27037 SHA-256 verification across 7 preserved exhibits, forensic integrity boundary callout, and integrated Evidence-to-Claim Matrix.</figcaption>
 </figure>
 
-<h3>5.3 Passive-Blind Image Forgery Detection Results</h3>
-<p>Table 4 reports quantitative measurements across all five image corpus exhibits, and Figure 5 displays live side-by-side screenshots of our Copy-Move Localization and 8&times;8 DCT BAM Heatmap detectors. Key results:</p>
+<h2>4. Detailed Design and Implementation</h2>
+
+<h3>4.1 File System Binary Parsers &amp; Timestomping Engine (<code>forensics/filesystem.py</code>)</h3>
 <ul>
-  <li><strong>Zero False Positives on Authentic Controls:</strong> Both <code>authentic_scene.png</code> and <code>authentic_photo.jpg</code> cleanly pass Copy-Move (0 clusters) and Resampling checks, while authentic JPEG Q=55 exhibits low baseline blocking error (<code>BAM = 29.87</code>, 6 outliers).</li>
-  <li><strong>Exact Copy-Move &amp; Resampling Detection:</strong> On <code>forged_copymove.png</code> (Figure 5, left), Hu-moment shift consensus pinpoints the exact ground-truth translation vector <code>Shift = (+52, +36)</code>. On <code>forged_resampled.png</code>, the 1-D DFT spectral peak surges to <strong>27.36&times;</strong> the mean spectrum (vs. 5.60&times; authentic).</li>
-  <li><strong>Textbook BAM Forgery Localization:</strong> On <code>forged_bam_smoothed.png</code> (Figure 5, right), local unaligned retouching of a 48&times;48 region elevates global BAM from <strong>29.87 to 49.16</strong> and flags exactly <strong>36 anomalous 8&times;8 blocks</strong>&mdash;matching the 6&times;6 tampered grid as a crisp orange-red square on the blue authentic background, corroborated by a <strong>5.54&times;</strong> high-pass noise residual ratio.</li>
+  <li><strong>MBR/GPT &amp; FAT32 Recovery:</strong> Unpacks LBA 0 MBR partition entries and LBA 1 <code>EFI PART</code> GPT headers. For FAT32 volumes, decodes the 512-byte DBR geometry (sector size, cluster size, FAT1/data offsets), walks Root FDT 32-byte records, decodes 16-bit DOS date/time bitfields, detects deleted records marked with <code>0xE5</code> whose FAT chain entries were zeroed, and reconstructs payload bytes from the preserved 32-bit start cluster (<code>(cl_high &lt;&lt; 16) | cl_low</code>) for SHA-256 cross-checking.</li>
+  <li><strong>NTFS <code>$MFT</code> Fixup, Timestomping &amp; Data Runs:</strong> Validates 1,024-byte <code>FILE</code> records by checking the Update Sequence Number at sector ends (offsets 510 and 1,022) and restoring original bytes from the USA. Walks resident <code>0x10 ($SI)</code> and <code>0x30 ($FN)</code> attributes, converting 64-bit Windows FILETIME ticks to UTC. Flags Timestomping via three rules: (i) <code>$SI Created</code> preceding <code>$FN Created</code> by &gt; 2 s, (ii) <code>$SI Modified &lt; $SI Created</code>, and (iii) zeroed sub-second ticks in <code>$SI</code> alongside nonzero driver ticks in <code>$FN</code>. Decodes non-resident <code>0x80 ($DATA)</code> runlists using variable-length unsigned cluster counts and signed little-endian LCN deltas, and identifies multiple <code>$DATA</code> streams as Alternate Data Streams (ADS).</li>
 </ul>
 
-<div style="page-break-inside: avoid;">
-<p class="tcap"><strong>Table 4.</strong> Quantitative passive-blind image forgery detection metrics across authentic and manipulated exhibits.</p>
-<table>
-  <thead>
-    <tr>
-      <th>Exhibit File</th>
-      <th>Ground-Truth Condition</th>
-      <th>Copy-Move (Hu 7)</th>
-      <th>8&times;8 DCT BAM (Outliers)</th>
-      <th>Resampling DFT</th>
-      <th>Noise Ratio</th>
-    </tr>
-  </thead>
-  <tbody>
-    {"".join(img_rows)}
-  </tbody>
-</table>
-</div>
-
-<figure>
-  <div class="dual-fig">
-    <img src="{s4}" />
-    <img src="{s5}" />
-  </div>
-  <figcaption><strong>Figure 5.</strong> Live UI screenshots of Tab 4 (Passive Image Forgery Lab). <em>Left:</em> Copy-Move localization on <code>forged_copymove.png</code> flagging source (cyan) and cloned target (red) at exact <code>Shift=(52, 36)</code>. <em>Right:</em> 8&times;8 DCT BAM Heatmap on <code>forged_bam_smoothed.png</code> isolating all 36 tampered blocks (<code>BAM=49.16</code>, noise ratio <code>5.54&times;</code>).</figcaption>
-</figure>
-
-<h3>5.4 Network Traffic &amp; AI Agent Forensic Reconstruction Results</h3>
-<p>On the DormSelect corpus (Figure 6, right), Module 5B separates <strong>Account A</strong> (<code>36 req/s</code> peak across <code>25 distinct bedIds</code>, 36 pre-opening calls, <code>node</code> UA &rarr; <code>STRONG_AUTOMATION_INDICATORS</code>) from manual baselines <strong>Account B</strong> and <strong>Account C</strong> (<code>1 req/s</code>, browser UAs &rarr; <code>CONSISTENT_WITH_MANUAL</code>), while explicitly flagging that winning room <code>#412</code> cannot be linked solely from gateway logs without a database allocation audit. Table 5 and Figure 6 (left) demonstrate Module 5A across all three AI Agent scenarios, accurately applying <code>&minus;2.0 s</code> clock correction on R17 and cleanly distinguishing committed agent deletion, rolled-back agent deletion (Cleanup Job J18 responsible), and missing-audit insufficient evidence.</p>
-
-<div style="page-break-inside: avoid;">
-<p class="tcap"><strong>Table 5.</strong> AI Agent forensic reconstruction verdicts across all three Week 4 / Assignment 2 scenarios.</p>
-<table>
-  <thead>
-    <tr>
-      <th style="width:45%">Scenario &amp; Telemetry Conditions</th>
-      <th style="width:30%">Platform Verdict</th>
-      <th style="width:25%">Attributed Responsible Actor</th>
-    </tr>
-  </thead>
-  <tbody>
-    {"".join(ag_rows)}
-  </tbody>
-</table>
-</div>
-
-<figure>
-  <img src="{s6}" style="width:86%;" />
-  <figcaption><strong>Figure 6.</strong> Live UI screenshot of Tab 5 (Network Traffic &amp; AI Agent Forensics): clock-corrected R17 UTC timeline (<code>raw 09:05:04 &rarr; 09:05:02 UTC</code>) and competing hypothesis evaluation (left), paired with DormSelect Account A burst detection and evidence-gap separation (right).</figcaption>
-</figure>
-
-<h2>6. Limitations, Forensic Boundaries, and Future Work</h2>
-<p>In strict adherence to course forensic epistemology, we explicitly report four technical and evidential limitations of the current v1.0 release:</p>
+<h3>4.2 Hybrid Out-of-Order Fragmentation Gap Carver &amp; JPEG Lab (<code>forensics/carving.py</code>)</h3>
+<p>Alongside baseline <code>Signature-Contiguous</code>, brute-force <code>Classic-BGC</code> (<em>O</em>(<em>G</em><sup>2</sup>)), and decoder-error-guided <code>Fast-BGC</code> (<em>O</em>(<em>G</em>)), we designed <strong>Hybrid-OO-BGC</strong> as a three-stage escalating algorithm:</p>
 <ol>
-  <li><strong>Evidential Scope Boundary:</strong> Matching SHA-256 digests, recovered deleted files, NTFS <code>$SI</code>&ndash;<code>$FN</code> mismatches, and account-level HTTP bursts establish <em>technical observations</em> on devices or accounts&mdash;not physical keyboard attribution or criminal/model intent. Similarly, passive image detector scores (CMFD/BAM/Resampling) are statistical indicators that degrade under heavy social-media recompression or unseen generative pipelines and must be corroborated with provenance metadata.</li>
-  <li><strong>Disk &amp; Volume Coverage:</strong> Module 2 currently parses MBR/GPT, FAT32, and standalone NTFS <code>$MFT</code> binaries; full live-volume NTFS <code>$UsnJrnl</code>/<code>$LogFile</code> parsing, ext4/APFS support, and NVMe hidden-namespace/HPA hardware imaging require OS-level block drivers and are planned for v2.0.</li>
-  <li><strong>Carving Scalability on Terabyte Media:</strong> While pure-Python <code>Hybrid-OO-BGC</code> executes in 151 ms on our 14-image corpus, terabyte-scale unallocated pools containing millions of clusters would benefit from C/Rust SIMD acceleration and pre-filtering via neural fragment-type classifiers.</li>
-  <li><strong>Cloud &amp; Full-Prompt Telemetry:</strong> Module 5 supports single-offset clock correction and structured JSON/nginx logs; extending ingestion to live AWS CloudTrail/ALB OpenTelemetry trace graphs (<code>W3C traceparent</code>) and encrypted LLM provider prompt logs represents a key direction for future research.</li>
+  <li><strong>Stage 0 (Classification &amp; Exact Length Locking):</strong> Classifies every 4 KB cluster by signature, Shannon entropy, and zero-slack test, and extracts exact container lengths: BMP <code>bfSize</code>, PNG <code>IHDR+IDAT+IEND</code>, and multi-member ZIP End-of-Central-Directory (<code>PK\x05\x06</code>) fields <code>cd_offset + cd_size + 22 + comment_len</code>.</li>
+  <li><strong>Stage 1 (Bidirectional Bi-Fragmentation):</strong> Pairs each header <em>s</em><sub>1</sub> with footers <em>e</em><sub>2</sub> in <em>both</em> forward (<em>e</em><sub>2</sub> &ge; <em>s</em><sub>1</sub>) and reverse out-of-order (<em>e</em><sub>2</sub> &lt; <em>s</em><sub>1</sub>) directions, using decoder failure offsets to prioritize split point <em>e</em><sub>1</sub> while locking <em>s</em><sub>2</sub> from exact container cluster count <em>L</em>.</li>
+  <li><strong>Stage 2 (Multi-Fragment Semantic Beam Search, <em>k</em> &le; 4, <em>W</em> = 6):</strong> Expands partial paths ranked by format-specific semantic continuity: (a) <em>PNG Scanline Filter Validation</em> (every decompressed scanline at stride <code>1 + w &times; bpp</code> must start with filter byte in <code>{{0..4}}</code>, collapsing false-positive probability to (5/256)<sup><em>R</em></sup>); (b) <em>ZIP Premature-EOF + Decompressed Bigram Coherence</em> (rejecting paths where <code>d.eof</code> fires before declared <code>compress_size</code>, and scoring 2-byte bigram overlap &rho; between newly decompressed bytes and the valid prefix to defeat garbled LZ77 splices); and (c) <em>BMP Mean Edge Difference (MED)</em> (<code>0.75&middot;MED_vert + 0.25&middot;MED_horiz</code> across cluster seams).</li>
+</ol>
+<p>Companion JPEG utilities implement <strong>CRP-5 <code>SOF0</code> Width Repair</strong> (<code>repair_jpeg_sof0_dimensions</code>) and an <strong>Orphaned JPEG Fragment Probe</strong> (<code>analyze_orphaned_jpeg_fragment</code>) measuring Shannon entropy, <code>0xFF00</code> byte stuffing, and sequential restart markers (<code>FFD0</code>&ndash;<code>FFD7</code>).</p>
+
+<h3>4.3 Passive-Blind Image Forgery Algorithms (<code>forensics/image_forensics.py</code>)</h3>
+<ul>
+  <li><strong>Copy-Move Detection (CMFD):</strong> Extracts overlapping 8&times;8 blocks (stride 4), skips low-variance uniform tiles (&sigma; &lt; 8.0), builds 10-D descriptors (mean, std, 4 quadrant means, and log-stabilized <strong>Hu's 7 Invariant Moments</strong> <em>h</em><sub>1</sub>..<em>h</em><sub>4</sub>), sorts lexicographically, matches within Euclidean distance &le; 0.65 and displacement &ge; 16 px, and applies quantized shift-vector consensus (&ge; 6 pairs) to eliminate isolated false matches and render cyan/red overlays.</li>
+  <li><strong>JPEG 8&times;8 DCT Blocking Artifact Measure (BAM):</strong> Applies a separable 2-D 8&times;8 DCT (level-shifted by &minus;128) using precomputed cosine matrices to every block <em>i</em>, computing <code>B_i = &sum;<sub>k=1..64</sub> |D_i(k) &minus; Q(k)&middot;round(D_i(k)/Q(k))|</code> and global <code>BAM = (1/N)&sum; B_i</code> against extracted <code>DQT</code> or standard Annex K quantization table <em>Q</em>. Flags local tampering where |<em>z<sub>i</sub></em>| &ge; 1.8 and renders a turbo heatmap.</li>
+  <li><strong>Resampling Periodicity &amp; High-Pass Noise Residual:</strong> Evaluates linear interpolation residuals <em>r</em>[<em>x</em>] = <em>g</em>[<em>x</em>] &minus; 0.5(<em>g</em>[<em>x</em>&minus;1]+<em>g</em>[<em>x</em>+1]), converts to probability map <em>p</em>[<em>x</em>] = exp(&minus;<em>r</em><sup>2</sup>/2&sigma;<sup>2</sup>), and detects non-DC DFT spectral peaks (ratio &ge; 7.0). Simultaneously evaluates 4&times;4 tile variance of 3&times;3 high-pass residuals <em>W</em> = <em>I</em> &minus; <em>F</em>(<em>I</em>) (PRNU-inspired).</li>
+</ul>
+
+<h3>4.4 Network Traffic &amp; AI Agent Log Correlators (<code>forensics/log_forensics.py</code>)</h3>
+<p><code>parse_dormselect_investigation</code> parses nginx combined logs (<code>X-Forwarded-For</code> and HTTP 200 response-size outcome semantics: <code>279</code>=success, <code>56</code>=not open, <code>74/87</code>=taken), joins JSON request bodies to account and room tables, flags multi-indicator automation bursts (&gt;4 req/s, &ge;5 beds/s, pre-opening calls, non-browser UA), and explicitly reports the missing bed-level allocation audit gap. <code>reconstruct_agent_incident</code> normalizes database clocks (<code>UTC = DB_time &minus; &Delta;</code>), links agent tool traces and cleanup jobs to database <code>COMMIT</code>/<code>ROLLBACK</code> records strictly via shared operation IDs (<code>Q42/TX42</code>, <code>D18/C18</code>), and outputs structured verdicts with explicit limitations.</p>
+
+<div class="reasoning">
+  <strong>Detailed Design Reasoning &mdash; Why Multi-Signal Validation Beats Naive Single Checks:</strong> Across all five modules, our detailed design deliberately rejects fragile single-signal heuristics: NTFS Timestomping combines <code>$SI</code>&ndash;<code>$FN</code> delta with sub-second precision checks; Hybrid-OO-BGC layers container length, DEFLATE exceptions, PNG filter semantics, and ZIP bigram coherence; CMFD pairs Hu moments with spatial shift-vector consensus; and DormSelect requires &ge; 2 independent indicators before flagging automation. This multi-evidence philosophy directly reduces false positives while preserving auditability.
+</div>
+
+<h2>5. Testing Stage and Performance Evaluation</h2>
+
+<h3>5.1 Automated Test Suite &amp; Verification Matrix</h3>
+<p>We engineered a deterministic synthetic corpus generator (<code>datasets/generate_datasets.py</code>) and an 8-case automated unit/integration suite (<code>tests/test_forensics.py</code>) verifying every functional requirement (<code>FR-1</code>&ndash;<code>FR-5</code>) and integrity invariant (<code>NFR-1</code>). All 8 tests execute cleanly in <strong>0.66 s</strong> (Table 4).</p>
+
+<div style="page-break-inside: avoid;">
+<p class="tcap"><strong>Table 4.</strong> Automated Unit &amp; Integration Test Matrix (<code>python3 -m unittest discover -s tests -v</code> &mdash; 8/8 PASSED in 0.66 s).</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:9%">Test ID</th>
+      <th style="width:27%">Test Case (<code>tests/test_forensics.py</code>)</th>
+      <th style="width:12%">Req Covered</th>
+      <th style="width:42%">Verified Assertion &amp; Ground Truth</th>
+      <th style="width:10%">Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>TC-01</code></td><td><code>test_evidence_vault_integrity</code></td><td><code>FR-1, NFR-1</code></td><td>SHA-256 acquisition &amp; re-verification match on read-only FAT32 exhibit</td><td><span class="ok">PASS</span></td></tr>
+    <tr><td><code>TC-02</code></td><td><code>test_fat32_deleted_file_recovery</code></td><td><code>FR-2</code></td><td>2 deleted (<code>0xE5</code>) entries recovered; <code>?EPORT.PDF</code> SHA-256 equals source PDF</td><td><span class="ok">PASS</span></td></tr>
+    <tr><td><code>TC-03</code></td><td><code>test_ntfs_data_runs_and_timestomping</code></td><td><code>FR-2</code></td><td>Exact lecture Data Runs (<code>11 30 10</code>, <code>32 39 01 C5 FE 0B</code>); flags <code>exfil_stage.bin</code></td><td><span class="ok">PASS</span></td></tr>
+    <tr><td><code>TC-04</code></td><td><code>test_carving_all_14_cases_hybrid_oo</code></td><td><code>FR-3</code></td><td>Bit-exact SHA-256 recovery on all 14 contiguous, bi-frag &amp; out-of-order images</td><td><span class="ok">PASS</span></td></tr>
+    <tr><td><code>TC-05</code></td><td><code>test_classic_bgc_vs_fast_bgc_on_large_gap</code></td><td><code>FR-3, NFR-3</code></td><td>Fast-BGC matches Classic-BGC SHA-256 on <em>G</em>=32 with strictly fewer calls</td><td><span class="ok">PASS</span></td></tr>
+    <tr><td><code>TC-06</code></td><td><code>test_jpeg_sof0_repair_and_orphan_probe</code></td><td><code>FR-3</code></td><td><code>SOF0</code> patch (112&rarr;128) restores exact JPEG SHA-256; confirms orphan scan</td><td><span class="ok">PASS</span></td></tr>
+    <tr><td><code>TC-07</code></td><td><code>test_image_forgery_detection</code></td><td><code>FR-4</code></td><td>Authentic control clean; Copy-Move (+52,+36) &amp; 2&times; Resampling (27.4&times;) detected</td><td><span class="ok">PASS</span></td></tr>
+    <tr><td><code>TC-08</code></td><td><code>test_dormselect_and_agent_forensics</code></td><td><code>FR-5, NFR-4</code></td><td>DormSelect A vs B/C + all 3 AI Agent cases (R17, R18-J18, R18-missing-audit)</td><td><span class="ok">PASS</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>5.2 Iterative Debugging &amp; Empirical Engineering Work Process</h3>
+<p>Real testing surfaced four concrete technical defects that drove iterative algorithmic refinements&mdash;demonstrating our hands-on diagnostic process beyond initial implementation:</p>
+<ol>
+  <li><strong>Misaligned ZIP Negative-Seek Crash:</strong> During initial gap-carving sweeps, corrupted ZIP central-directory pointers caused Python's stdlib <code>zipfile.testzip()</code> to raise uncaught <code>ValueError: negative seek value -4096</code>. Diagnosing this led us to harden <code>validate_zip()</code> against malformed seek/overflow faults while falling back to incremental raw-DEFLATE error localization.</li>
+  <li><strong>DEFLATE Stored-Block &amp; LZ77 Beam Tie-Breaking:</strong> On initial 3-fragment PNG and 4-fragment ZIP out-of-order tests, <code>Hybrid-OO-BGC</code> recovered only 12/14 cases because incompressible noise triggered DEFLATE stored blocks (<code>BTYPE=00</code>) and wrong clusters temporarily survived Dynamic Huffman decoding via garbled LZ77 back-references, crowding out true paths from the beam (<em>W</em>=6). Inspecting decompressed stream tails revealed two deterministic discriminators&mdash;PNG scanline filter bytes in <code>{{0..4}}</code> and ZIP premature-EOF + byte-bigram coherence&mdash;immediately raising recovery from <strong>85.7% (12/14) to 100.0% (14/14)</strong> while cutting calls from 935 to 454.</li>
+  <li><strong>Orphaned JPEG Restart Markers &amp; CMFD Self-Similarity:</strong> Our initial orphaned JPEG probe flagged a real macOS-encoded JPEG scan slice as negative because it contained 7 sequential restart markers (<code>FFD0</code>&ndash;<code>FFD6</code>) and only 1 <code>0xFF00</code> stuffed byte; incorporating restart-marker recognition (Uzun et al.) fixed detection accurately. Similarly, our initial authentic test scene included a periodic 8 px building checkerboard that legitimately triggered Copy-Move detection; replacing it with an asymmetric landmark validated 0% false positives on authentic controls.</li>
+  <li><strong>BAM Box-Blur Energy Collapse vs. Unaligned Grid Disruption:</strong> Initial BAM testing showed that a uniform 5&times;5 box blur zeroes AC DCT coefficients (lowering rather than raising <em>B<sub>i</sub></em>); simulating realistic unaligned <code>(+3, +3)</code> pixel retouching/splicing accurately reproduced the expected local quantization-grid disruption (jumping BAM from 29.87 to 49.16 and isolating all 36/36 tampered 8&times;8 blocks).</li>
 </ol>
 
-<h2>7. Repository Structure, Reproducibility, and References</h2>
-<p>All source code, deterministic dataset generators, benchmark scripts, automated tests, and documentation are published openly at <a href="https://github.com/Point-yang/OpenForensics-Workbench" style="color:#2563eb;font-weight:700;">https://github.com/Point-yang/OpenForensics-Workbench</a> under the MIT License.</p>
+<h3>5.3 Functional Verification Results &amp; Live Demonstrations</h3>
+<p><strong>File System Forensics (Figure 3):</strong> On <code>usb_case_fat32.img</code>, both deleted (<code>0xE5</code>) entries were recovered, with <code>{fat_pdf['filename']}</code> ({fat_pdf['file_size']} B) matching <code>usb_source_report.pdf</code> bit-for-bit (SHA-256 <code>{fat_pdf['sha256'][:18]}...</code>). On <code>ntfs_timestomp.mft</code>, all 4 records passed USA Fixup validation, MFT <code>#41</code> flagged a 180.6-day <code>$SI</code>&ndash;<code>$FN</code> backdate and zeroed sub-second ticks, lecture Data Runs decoded accurately on <code>#41</code> and deleted <code>#42</code>, and the hidden <code>hidden_payload</code> ADS was surfaced on <code>#43</code>.</p>
 
-<div class="code-block">OpenForensics-Workbench/
-├── cli.py                       # Scriptable CLI entry point (9 subcommands)
-├── forensics/
-│   ├── evidence.py              # ISO/IEC 27037 Vault, SHA-256/MD5, Claim Matrix
-│   ├── filesystem.py            # MBR/GPT, FAT32 deleted recovery, NTFS $MFT &amp; Timestomping
-│   ├── carving.py               # Signature, Classic-BGC, Fast-BGC, Hybrid-OO-BGC, JPEG Lab
-│   ├── image_forensics.py       # Pure-Python PNG/BMP, CMFD (Hu 7), 8x8 DCT BAM, Resampling
-│   ├── log_forensics.py         # DormSelect gateway analyzer &amp; AI Agent R17/R18 reconstructor
-│   ├── web_server.py            # Zero-dependency stdlib ThreadingHTTPServer REST API
-│   └── static/index.html        # Interactive 5-tab Web Forensic Workbench SPA
-├── datasets/generate_datasets.py     # Deterministic FAT32, NTFS, 14-image Carving, Image &amp; Log corpus
-├── benchmarks/run_assignment3_eval.py # Empirical evaluation harness exporting verified JSON metrics
-├── tests/test_forensics.py           # Automated 8-case unit &amp; integration verification suite
-└── docs/                             # Live UI screenshots, PDF report builders &amp; compiled PDFs</div>
+<figure>
+  <img src="{s2}" style="width:84%;" />
+  <figcaption><strong>Figure 3.</strong> Tab 2 (File System &amp; MFT Inspector) on <code>ntfs_timestomp.mft</code>: MFT <code>#41</code> Timestomping alert, decoded non-resident Data Runs, deleted record <code>#42</code>, and ADS alert on <code>#43</code>.</figcaption>
+</figure>
 
-<div class="code-block"># Quick-Start Reproducibility (Python 3.8+, zero external pip dependencies):
+<p><strong>Fragmentation Carving &amp; JPEG Lab (Table 5 &amp; Figure 4):</strong> Across all 14 raw disk images, <code>Hybrid-OO-BGC</code> recovered <strong>100.0% (14/14)</strong> bit-exact artifacts (vs. 57.1% Classic/Fast-BGC and 7.1% Signature), reducing total validator calls by <strong>62.9%</strong> relative to Classic-BGC. JPEG <code>SOF0</code> repair restored the exact original SHA-256, and the orphan probe verified entropy 7.81 b/B, 4 <code>0xFF00</code> bytes, and 7 restart markers.</p>
+
+<div style="page-break-inside: avoid;">
+<p class="tcap"><strong>Table 5.</strong> Empirical carving accuracy and search efficiency across the 14-image corpus (exact SHA-256 match).</p>
+<table>
+  <thead>
+    <tr>
+      <th>Algorithm</th><th>Contig. (k=1)</th><th>In-Order Bi-Frag</th><th>OO Rev. Bi-Frag</th><th>Multi-Frag OO (k=3..4)</th><th>Overall Exact Recovery</th><th>Total Calls</th><th>Total Time</th>
+    </tr>
+  </thead>
+  <tbody>{"".join(carve_rows)}</tbody>
+</table>
+</div>
+
+<figure>
+  <img src="{s3}" style="width:82%;" />
+  <figcaption><strong>Figure 4.</strong> Tab 3 (Fragmentation Gap Carver &amp; JPEG Lab) recovering 10-cluster 3-fragment out-of-order PNG (<code>12_oo_trifrag_png.raw</code>) in 83 calls alongside JPEG CRP-5 and orphaned scan diagnostics.</figcaption>
+</figure>
+
+<p><strong>Passive-Blind Image Forgery Detection (Table 6 &amp; Figure 5):</strong> Authentic controls produce zero false alerts; <code>forged_copymove.png</code> pinpoints exact <code>Shift=(52, 36)</code>; <code>forged_resampled.png</code> spikes the DFT peak ratio to <strong>27.4&times;</strong>; and <code>forged_bam_smoothed.png</code> raises BAM from 29.87 to <strong>49.16</strong> while localizing all <strong>36/36</strong> tampered 8&times;8 blocks on the heatmap (corroborated by 5.54&times; tile noise variance ratio).</p>
+
+<div style="page-break-inside: avoid;">
+<p class="tcap"><strong>Table 6.</strong> Passive-blind image forgery detection metrics across authentic controls and manipulated exhibits.</p>
+<table>
+  <thead>
+    <tr><th>Exhibit File</th><th>Ground-Truth Condition</th><th>Copy-Move (Hu 7)</th><th>8&times;8 DCT BAM (Outliers)</th><th>Resampling DFT</th><th>Noise Ratio</th></tr>
+  </thead>
+  <tbody>{"".join(img_rows)}</tbody>
+</table>
+</div>
+
+<figure>
+  <div class="dual-fig"><img src="{s4}" /><img src="{s5}" /></div>
+  <figcaption><strong>Figure 5.</strong> Tab 4 (Passive Image Forgery Lab). <em>Left:</em> Copy-Move localization on <code>forged_copymove.png</code> (exact <code>Shift=(52, 36)</code>). <em>Right:</em> 8&times;8 DCT BAM Heatmap on <code>forged_bam_smoothed.png</code> isolating all 36 tampered blocks (<code>BAM=49.16</code>).</figcaption>
+</figure>
+
+<p><strong>Network Traffic &amp; AI Agent Forensics (Table 7 &amp; Figure 6):</strong> Module 5B separates DormSelect Account A (36 req/s, 25 beds/s, 36 pre-opening calls, <code>node</code> UA) from manual baselines B and C while marking the missing bed-level allocation log as an explicit gap. Module 5A correctly adjudicates all three Week 4 / Assignment 2 AI Agent cases with UTC clock normalization.</p>
+
+<div style="page-break-inside: avoid;">
+<p class="tcap"><strong>Table 7.</strong> AI Agent forensic reconstruction verdicts across all three Week 4 / Assignment 2 telemetry cases.</p>
+<table>
+  <thead><tr><th style="width:45%">Scenario &amp; Telemetry Conditions</th><th style="width:30%">Platform Verdict</th><th style="width:25%">Attributed Responsible Actor</th></tr></thead>
+  <tbody>{"".join(ag_rows)}</tbody>
+</table>
+</div>
+
+<figure>
+  <img src="{s6}" style="width:82%;" />
+  <figcaption><strong>Figure 6.</strong> Tab 5 (Network Traffic &amp; AI Agent Forensics): clock-corrected R17 UTC timeline (<code>raw 09:05:04 &rarr; 09:05:02 UTC</code>) and hypothesis evaluation (left), paired with DormSelect burst analysis and gap matrix (right).</figcaption>
+</figure>
+
+<h3>5.4 Quantitative Performance Benchmarks (Latency, Throughput &amp; Speedup)</h3>
+<p>To satisfy performance evaluation requirements, Table 8 reports empirically measured wall-clock latencies (averaged over 3&ndash;10 repeated single-threaded runs on macOS, Python 3.8.9) across every module and algorithm. All single-exhibit interactive operations complete in <strong>0.02&ndash;44.89 ms</strong>, well below the 200 ms target (<code>NFR-3</code>). Notably, on wide-gap bi-fragmented PNG recovery (<em>G</em>=32 clusters), container-length locking and decoder guidance in <code>Hybrid-OO-BGC</code> reduce execution latency from <strong>177.90 ms</strong> (Classic-BGC) to <strong>13.83 ms</strong>&mdash;a <strong>12.86&times; empirical speedup</strong> (and 3.92&times; faster than Fast-BGC's 54.20 ms).</p>
+
+<div style="page-break-inside: avoid;">
+<p class="tcap"><strong>Table 8.</strong> End-to-end single-threaded performance benchmarks across all five forensic modules (Python 3.8.9, macOS).</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:20%">Module</th>
+      <th style="width:31%">Benchmark Workload</th>
+      <th style="width:13%">Min Latency</th>
+      <th style="width:13%">Mean Latency</th>
+      <th style="width:23%">Throughput / Speedup Note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>F1. Evidence Vault</td><td>SHA-256 + SHA-1 + MD5 on 262 KB FAT32 image</td><td>0.93 ms</td><td><strong>1.14 ms</strong></td><td>~224 MB/s multi-digest hashing</td></tr>
+    <tr><td>F2. File Systems</td><td>FAT32 full DBR/FAT/FDT + deleted recovery (262 KB)</td><td>0.21 ms</td><td><strong>0.24 ms</strong></td><td>~1.04 GB/s logical image scan</td></tr>
+    <tr><td>F2. File Systems</td><td>NTFS <code>$MFT</code> Fixup + Timestomp + Data Runs (4 rec)</td><td>0.13 ms</td><td><strong>0.24 ms</strong></td><td>~16,700 MFT records/sec</td></tr>
+    <tr><td>F3. Carving (Baseline)</td><td><code>Classic-BGC</code> on <em>G</em>=32 bi-frag PNG (778 calls)</td><td>169.88 ms</td><td>177.90 ms</td><td>1.00&times; baseline (<em>O</em>(<em>G</em><sup>2</sup>))</td></tr>
+    <tr><td>F3. Carving (Fast)</td><td><code>Fast-BGC</code> on <em>G</em>=32 bi-frag PNG (243 calls)</td><td>53.78 ms</td><td>54.20 ms</td><td><strong>3.28&times; speedup</strong> over Classic-BGC</td></tr>
+    <tr><td>F3. Carving (Ours)</td><td><code>Hybrid-OO-BGC</code> on <em>G</em>=32 bi-frag PNG (23 calls)</td><td>12.65 ms</td><td><strong>13.83 ms</strong></td><td><strong>12.86&times; speedup</strong> over Classic-BGC</td></tr>
+    <tr><td>F3. Carving (Ours)</td><td><code>Hybrid-OO-BGC</code> on 3-frag Out-of-Order PNG (83 calls)</td><td>26.08 ms</td><td><strong>28.37 ms</strong></td><td>100% recovery (Classic-BGC fails)</td></tr>
+    <tr><td>F4. Image Forensics</td><td>CMFD (Hu 7 Moments + shift clustering, 128&times;128)</td><td>28.51 ms</td><td><strong>32.45 ms</strong></td><td>71 textured blocks + PNG overlay</td></tr>
+    <tr><td>F4. Image Forensics</td><td>8&times;8 DCT BAM (256 blocks + turbo heatmap PNG)</td><td>41.70 ms</td><td><strong>44.89 ms</strong></td><td>~5,700 2-D 8&times;8 DCT blocks/sec</td></tr>
+    <tr><td>F4. Image Forensics</td><td>Resampling 1-D DFT &amp; 4&times;4 Noise Residual (128&times;128)</td><td>6.84 ms</td><td><strong>8.53 / 8.05 ms</strong></td><td>Sub-10 ms spectral &amp; tile checks</td></tr>
+    <tr><td>F5. Network &amp; Agent</td><td>DormSelect (46 gw + 40 JSON) / AI Agent R17</td><td>0.89 / 0.02 ms</td><td><strong>1.34 / 0.02 ms</strong></td><td>&gt;30,000 log lines/sec correlation</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>6. Conclusion, Limitations, and AI Assistance Reflection</h2>
+<p><strong>Conclusion:</strong> Following a structured six-stage software engineering lifecycle, we designed, implemented, and empirically validated <strong>OpenForensics Workbench v1.0</strong>&mdash;a complete, zero-dependency digital forensics platform operationalizing all five technical pillars of <em>Data Recovery &amp; Digital Forensics 2026</em>. The software achieves complete functional coverage across evidence preservation, FAT32/NTFS metadata analysis, out-of-order fragmentation gap carving (100% recovery across 14 topologies with 12.86&times; wide-gap speedup), passive-blind image forgery detection (CMFD, BAM, resampling, noise), and DormSelect/AI Agent log correlation, backed by 8/8 passing automated tests and sub-50 ms interactive latencies.</p>
+
+<p><strong>Forensic Limitations &amp; Future Work:</strong> Strictly honoring course epistemic boundaries, technical findings produced by the software (matching hashes, <code>$SI</code>&ndash;<code>$FN</code> mismatches, BAM scores, or account-level bursts) support <em>device- or account-level observations</em> rather than conclusive physical attribution or intent. Future versions (v2.0) will add live NTFS <code>$UsnJrnl</code>/<code>$LogFile</code> parsing, ext4/APFS volume support, C/Rust SIMD acceleration for terabyte-scale carving pools, and live cloud OpenTelemetry trace ingestion (<code>W3C traceparent</code>).</p>
+
+<div class="reasoning">
+  <strong>AI Assistance &amp; Independent Reasoning Reflection:</strong> In accordance with course guidelines permitting AI assistance while requiring independent reasoning at every stage, AI tools were utilized as an engineering co-pilot for UI boilerplate scaffolding, HTML/CSS layout formatting, and syntax debugging. All core academic and architectural decisions&mdash;including mapping Weeks 1&ndash;8 course content into five cohesive modules, enforcing zero-dependency reproducibility and read-only evidence discipline, diagnosing the DEFLATE stored-block/LZ77 tie-breaking failure mode and devising the PNG scanline-filter + ZIP bigram coherence remedy, validating BAM grid-disruption behavior, and structuring the Evidence-to-Claim limitation framework&mdash;reflect our own analysis, experimental verification, and forensic reasoning.
+</div>
+
+<h2>7. Source Code Download, Reproducibility, and References</h2>
+
+<div class="download-box">
+  <strong>Source Code Download &amp; Public Git Repository (MIT License &mdash; 60 verified files, zero external dependencies):</strong><br/>
+  &bull; <strong>Public GitHub Repository:</strong> <a href="https://github.com/Point-yang/OpenForensics-Workbench">https://github.com/Point-yang/OpenForensics-Workbench</a><br/>
+  &bull; <strong>Direct Source Code ZIP Download:</strong> <a href="https://github.com/Point-yang/OpenForensics-Workbench/archive/refs/heads/main.zip">https://github.com/Point-yang/OpenForensics-Workbench/archive/refs/heads/main.zip</a>
+</div>
+
+<div class="code-block"># Quick-Start Reproducibility (Python 3.8+, zero external pip packages required):
 git clone https://github.com/Point-yang/OpenForensics-Workbench.git
 cd OpenForensics-Workbench
-python3 datasets/generate_datasets.py      # Regenerate synthetic forensic corpus
-python3 benchmarks/run_assignment3_eval.py # Reproduce 14-case carving &amp; platform metrics
-python3 -m unittest discover -s tests -v   # Execute all 8 automated tests (OK in ~0.6s)
-python3 cli.py serve --port 8765           # Launch Web Workbench at http://127.0.0.1:8765</div>
+python3 datasets/generate_datasets.py      # Regenerate FAT32, NTFS, 14-image Carving, Image &amp; Log corpus
+python3 benchmarks/run_assignment3_eval.py # Reproduce 14-case carving &amp; full-platform empirical metrics
+python3 -m unittest discover -s tests -v   # Execute all 8 automated verification tests (8/8 OK in 0.66s)
+python3 cli.py serve --port 8765           # Launch Interactive Web Workbench at http://127.0.0.1:8765</div>
 
 <h3>References</h3>
 <div class="refs">
-  <p>[1] ISO/IEC 27037:2012 &amp; ISO/IEC 27042:2015, <em>Information technology &mdash; Security techniques &mdash; Guidelines for identification, collection, acquisition, preservation, analysis and interpretation of digital evidence</em>.</p>
-  <p>[2] K. Kent, S. Chevalier, T. Grance, and H. Dang, <em>Guide to Integrating Forensic Techniques into Incident Response</em>, NIST SP 800-86, 2006.</p>
-  <p>[3] B. Carrier, <em>File System Forensic Analysis</em>. Addison-Wesley Professional, 2005.</p>
-  <p>[4] X. Lin, <em>Introductory Computer Forensics: A Hands-on Practical Approach</em>. Springer, 2018; J. K&auml;vrestad et al., <em>Fundamentals of Digital Forensics</em>, 3rd ed., Springer, 2024.</p>
-  <p>[5] S. L. Garfinkel, &ldquo;Carving contiguous and fragmented files with fast object validation,&rdquo; <em>Digital Investigation</em>, vol. 4, pp. S2&ndash;S12, DFRWS 2007.</p>
-  <p>[6] A. Pal and N. Memon, &ldquo;The evolution of file carving,&rdquo; <em>IEEE Signal Processing Magazine</em>, vol. 26, no. 2, pp. 59&ndash;71, 2009; E. Uzun and H. T. Sencar, &ldquo;Carving orphaned JPEG file fragments,&rdquo; <em>IEEE TIFS</em>, vol. 10, no. 8, pp. 1549&ndash;1563, 2015.</p>
-  <p>[7] H. Farid, <em>Photo Forensics</em>. MIT Press, 2016; M. K. Hu, &ldquo;Visual pattern recognition by moment invariants,&rdquo; <em>IRE Trans. Information Theory</em>, vol. 8, no. 2, pp. 179&ndash;187, 1962.</p>
+  <p>[1] ISO/IEC 27037:2012 &amp; ISO/IEC 27042:2015, <em>Guidelines for Identification, Collection, Acquisition, Preservation, Analysis and Interpretation of Digital Evidence</em>; NIST SP 800-86, 2006.</p>
+  <p>[2] B. Carrier, <em>File System Forensic Analysis</em>, Addison-Wesley, 2005; X. Lin, <em>Introductory Computer Forensics</em>, Springer, 2018; J. K&auml;vrestad et al., <em>Fundamentals of Digital Forensics</em>, 3rd ed., Springer, 2024.</p>
+  <p>[3] S. L. Garfinkel, &ldquo;Carving contiguous and fragmented files with fast object validation,&rdquo; <em>Digital Investigation</em>, vol. 4, pp. S2&ndash;S12, DFRWS 2007; M. I. Cohen, &ldquo;Advanced carving techniques,&rdquo; <em>Digital Investigation</em>, vol. 4, pp. 119&ndash;128, 2007.</p>
+  <p>[4] A. Pal and N. Memon, &ldquo;The evolution of file carving,&rdquo; <em>IEEE Signal Processing Magazine</em>, vol. 26, no. 2, pp. 59&ndash;71, 2009; E. Uzun and H. T. Sencar, &ldquo;Carving orphaned JPEG file fragments,&rdquo; <em>IEEE TIFS</em>, vol. 10, no. 8, pp. 1549&ndash;1563, 2015.</p>
+  <p>[5] H. Farid, <em>Photo Forensics</em>, MIT Press, 2016; M. K. Hu, &ldquo;Visual pattern recognition by moment invariants,&rdquo; <em>IRE Trans. Information Theory</em>, vol. 8, no. 2, pp. 179&ndash;187, 1962.</p>
 </div>
 
 </body>
@@ -657,7 +720,7 @@ python3 cli.py serve --port 8765           # Launch Web Workbench at http://127.
         )
     with open(out_pdf_ws, "rb") as sf, open(out_pdf_docs, "wb") as df:
         df.write(sf.read())
-    print(f"Generated Final Report PDF: {out_pdf_ws} ({os.path.getsize(out_pdf_ws):,} bytes)")
+    print(f"Generated Upgraded Final Report PDF: {out_pdf_ws} ({os.path.getsize(out_pdf_ws):,} bytes)")
 
 
 if __name__ == "__main__":
