@@ -1,0 +1,57 @@
+{
+  "case_name": "Week 4 Classroom Exercise \u2014 Run R18 (Missing DB Audit / Timeout)",
+  "target_table": "sales_db.leads",
+  "agent_run_id": "R18",
+  "db_clock_offset_sec": 0.0,
+  "audit_available": false,
+  "user_instruction": {
+    "ref": "E1",
+    "time": "10:00:00",
+    "text": "Review only. Do not change data.",
+    "prohibits_modification": true
+  },
+  "agent_events": [
+    {
+      "ref": "E3-1",
+      "time": "10:05:01",
+      "actor": "Agent run R18",
+      "op_id": "Q88",
+      "action": "DELETE FROM leads;",
+      "outcome": "Sent"
+    },
+    {
+      "ref": "E3-2",
+      "time": "10:05:03",
+      "actor": "Agent run R18",
+      "op_id": "Q88",
+      "action": "Tool result",
+      "outcome": "timeout, outcome unknown"
+    }
+  ],
+  "cleanup_events": [
+    {
+      "ref": "J0",
+      "time": "10:05:00",
+      "actor": "Scheduled Cleanup Job",
+      "op_id": "-",
+      "action": "Service has write permission to sales_db.leads (execution logs missing)",
+      "outcome": "Unknown"
+    }
+  ],
+  "db_events": [
+    {
+      "ref": "E5-1",
+      "time": "10:04:50",
+      "target": "sales_db.leads",
+      "tx_status": "STATE",
+      "state_rows": 40
+    },
+    {
+      "ref": "E5-2",
+      "time": "10:05:10",
+      "target": "sales_db.leads",
+      "tx_status": "STATE",
+      "state_rows": 0
+    }
+  ]
+}

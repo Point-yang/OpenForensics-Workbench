@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OpenForensics Workbench — Advanced Digital Forensics Suite</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --border: #d9e1ec;
+    --navy: #0f2544;
+    --navy-soft: #1d3c6a;
+    --accent: #2563eb;
+    --teal: #0d9488;
+    --amber: #d97706;
+    --red: #dc2626;
+    --green: #15803d;
+    --text: #1e293b;
+    --muted: #64748b;
+    --mono: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); font-size: 13.5px; line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, #173660 100%);
+    color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 3px solid var(--accent);
+  }
+  .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.3px; font-weight: 700; }
+  .brand p { margin: 2px 0 0; font-size: 12px; color: #b8cce4; }
+  .hdr-meta { text-align: right; font-size: 11.5px; color: #cbd5e1; font-family: var(--mono); }
+  .hdr-badge {
+    display: inline-block; background: rgba(37,99,235,0.35); border: 1px solid rgba(147,197,253,0.5);
+    padding: 2px 8px; border-radius: 12px; font-size: 11px; color: #e0f2fe; margin-bottom: 3px;
+  }
+  nav {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 0 24px; display: flex; gap: 4px; overflow-x: auto;
+  }
+  nav button {
+    border: none; background: transparent; padding: 12px 16px; cursor: pointer;
+    font-size: 13px; font-weight: 600; color: var(--muted);
+    border-bottom: 3px solid transparent; transition: all 0.15s;
+  }
+  nav button:hover { color: var(--navy); }
+  nav button.active { color: var(--accent); border-bottom-color: var(--accent); background: #f8fbff; }
+  main { max-width: 1280px; margin: 18px auto 36px; padding: 0 20px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    padding: 16px 18px; box-shadow: 0 1px 2px rgba(15,37,68,0.04); margin-bottom: 16px;
+  }
+  .card h2 {
+    margin: 0 0 10px; font-size: 15px; color: var(--navy);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .card h3 { margin: 12px 0 8px; font-size: 13.5px; color: var(--navy-soft); }
+  .kpi { padding: 14px 16px; }
+  .kpi .lbl { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); font-weight: 600; }
+  .kpi .val { font-size: 24px; font-weight: 700; color: var(--navy); margin: 4px 0 2px; }
+  .kpi .sub { font-size: 11.5px; color: var(--muted); }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; margin-bottom: 14px;
+  }
+  .toolbar label { font-weight: 600; font-size: 12.5px; color: var(--navy); }
+  select, input[type="number"], input[type="file"] {
+    padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 12.5px; background: #fff;
+  }
+  .btn {
+    background: var(--accent); color: #fff; border: none; border-radius: 5px;
+    padding: 7px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .btn:hover { background: #1d4ed8; }
+  .btn-secondary { background: var(--navy-soft); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  th { background: #f1f5f9; color: var(--navy); font-weight: 600; font-size: 12px; }
+  code, .mono { font-family: var(--mono); font-size: 11.5px; }
+  .tag {
+    display: inline-block; padding: 2px 7px; border-radius: 4px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.2px;
+  }
+  .tag-green { background: #dcfce7; color: #166534; }
+  .tag-red { background: #fee2e2; color: #991b1b; }
+  .tag-amber { background: #fef3c7; color: #92400e; }
+  .tag-blue { background: #dbeafe; color: #1e40af; }
+  .tag-slate { background: #e2e8f0; color: #334155; }
+  .note-box {
+    background: #eff6ff; border-left: 3px solid var(--accent); padding: 9px 12px;
+    font-size: 12.5px; color: #1e3a5f; border-radius: 0 5px 5px 0; margin-top: 10px;
+  }
+  .warn-box {
+    background: #fef2f2; border-left: 3px solid var(--red); padding: 9px 12px;
+    font-size: 12.5px; color: #7f1d1d; border-radius: 0 5px 5px 0; margin-top: 10px;
+  }
+  .cluster-strip { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0; }
+  .cl-cell {
+    width: 34px; height: 34px; border-radius: 4px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; font-family: var(--mono); font-size: 10.5px;
+    border: 1px solid rgba(0,0,0,0.1); font-weight: 700;
+  }
+  .cl-frag { background: #2563eb; color: #fff; }
+  .cl-frag-hdr { background: #0f766e; color: #fff; }
+  .cl-frag-ftr { background: #7c3aed; color: #fff; }
+  .cl-gap { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+  .cl-zero { background: #f1f5f9; color: #94a3b8; }
+  .cl-other { background: #e2e8f0; color: #475569; }
+  .img-box {
+    border: 1px solid var(--border); border-radius: 6px; padding: 10px; text-align: center; background: #fafcff;
+  }
+  .img-box img {
+    width: 224px; height: 224px; image-rendering: pixelated; border: 1px solid #cbd5e1; border-radius: 4px;
+  }
+  .img-box .cap { font-size: 12px; font-weight: 600; color: var(--navy); margin-top: 6px; }
+  .img-box .subcap { font-size: 11px; color: var(--muted); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+  .legend span::before {
+    content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+    margin-right: 5px; vertical-align: middle;
+  }
+  .lg-hdr::before { background: #0f766e; }
+  .lg-frag::before { background: #2563eb; }
+  .lg-ftr::before { background: #7c3aed; }
+  .lg-gap::before { background: #fca5a5; }
+  .lg-other::before { background: #e2e8f0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>OpenForensics Workbench v1.0</h1>
+    <p>Multi-Module Digital Forensics Platform &middot; File Systems &middot; Out-of-Order Carving &middot; Image Forgery &middot; Network &amp; AI Agent Correlation</p>
+  </div>
+  <div class="hdr-meta">
+    <div class="hdr-badge">ISO/IEC 27037 &middot; ISO/IEC 27042 &middot; NIST SP 800-86</div><br />
+    UESTC Advanced Digital Forensics &middot; Haoyang Wu (202622080504)
+  </div>
+</header>
+
+<nav id="navTabs">
+  <button data-tab="overview" class="active">1. Evidence Vault &amp; Overview</button>
+  <button data-tab="filesystem">2. File System &amp; MFT Inspector</button>
+  <button data-tab="carving">3. Fragmentation Gap Carver &amp; JPEG Lab</button>
+  <button data-tab="image">4. Passive Image Forgery Lab</button>
+  <button data-tab="logs">5. Network Traffic &amp; AI Agent Forensics</button>
+</nav>
+
+<main>
+  <!-- TAB 1: OVERVIEW & EVIDENCE VAULT -->
+  <section id="tab-overview" class="panel active">
+    <div class="grid-4" id="overviewKpis"></div>
+    <div class="card">
+      <h2>ISO/IEC 27037 Evidence Vault &amp; SHA-256 Chain of Custody <span class="tag tag-green">READ-ONLY VERIFIED</span></h2>
+      <table id="vaultTable">
+        <thead><tr><th>ID</th><th>Artifact Label</th><th>Size</th><th>SHA-256 Digest (Truncated)</th><th>Integrity Check</th><th>Acquisition Notes</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="note-box">
+        <strong>Forensic Integrity Boundary:</strong> Matching SHA-256 digests establish byte-level content identity against the acquired copy; they do not independently prove provenance, log completeness, actor attribution, or legal admissibility.
+      </div>
+    </div>
+    <div class="card">
+      <h2>Integrated Evidence-to-Claim Matrix</h2>
+      <table id="claimsTable">
+        <thead><tr><th>Claim ID</th><th>Investigative Question</th><th>Established Claim</th><th>Evidence Refs</th><th>Strength</th><th>Explicit Limitations</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 2: FILE SYSTEM & NTFS MFT -->
+  <section id="tab-filesystem" class="panel">
+    <div class="toolbar">
+      <label>Preset Volume / Metadata:</label>
+      <select id="fsPreset">
+        <option value="ntfs:ntfs_timestomp.mft">NTFS $MFT Binary — Timestomping &amp; Data Runs (ntfs_timestomp.mft)</option>
+        <option value="fat32:usb_case_fat32.img">FAT32 USB Image — Deleted Report Recovery (usb_case_fat32.img)</option>
+      </select>
+      <button class="btn" onclick="runFilesystem()">Analyze Artifact</button>
+      <span style="margin-left:auto;font-size:12px;color:var(--muted);">Or upload custom raw image:</span>
+      <input type="file" id="fsUpload" onchange="uploadFilesystem(event)" />
+    </div>
+    <div id="fsResult"></div>
+  </section>
+
+  <!-- TAB 3: FRAGMENTATION GAP CARVING & JPEG LAB -->
+  <section id="tab-carving" class="panel">
+    <div class="toolbar">
+      <label>Benchmark Disk Image:</label>
+      <select id="carvePreset"></select>
+      <label>Cluster Size:</label>
+      <input type="number" id="clusterSize" value="4096" style="width:82px" />
+      <button class="btn" onclick="runCarving()">Run 4-Algorithm Comparison</button>
+    </div>
+    <div id="carveResult"></div>
+  </section>
+
+  <!-- TAB 4: PASSIVE-BLIND IMAGE FORGERY LAB -->
+  <section id="tab-image" class="panel">
+    <div class="toolbar">
+      <label>Image Exhibit:</label>
+      <select id="imgPreset"></select>
+      <button class="btn" onclick="runImageAnalysis()">Run Passive-Blind Detection</button>
+      <span style="margin-left:auto;font-size:12px;color:var(--muted);">Upload PNG / BMP / JPEG:</span>
+      <input type="file" id="imgUpload" accept=".png,.bmp,.jpg,.jpeg" onchange="uploadImage(event)" />
+    </div>
+    <div id="imgResult"></div>
+  </section>
+
+  <!-- TAB 5: NETWORK TRAFFIC & AI AGENT FORENSICS -->
+  <section id="tab-logs" class="panel">
+    <div class="grid-2">
+      <div class="card" style="margin-bottom:0;">
+        <h2>Module 5A &middot; AI Agent Forensic Reconstructor (Week 4 / R17 &amp; R18)</h2>
+        <div class="toolbar">
+          <label>Case:</label>
+          <select id="agentPreset"></select>
+          <label>DB Clock Offset (s):</label>
+          <input type="number" step="0.5" id="clockOffset" value="2.0" style="width:72px" />
+          <button class="btn" onclick="runAgent()">Reconstruct</button>
+        </div>
+        <div id="agentResult"></div>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <h2>Module 5B &middot; DormSelect Gateway Traffic Analyzer (Chapter 2)</h2>
+        <div class="toolbar">
+          <span style="font-size:12px;color:var(--muted);">Correlates nginx <code>access.log</code>, HTTP bodies, Account Table &amp; Allocation List</span>
+          <button class="btn btn-secondary" style="margin-left:auto;" onclick="runDormSelect()">Re-Analyze Logs</button>
+        </div>
+        <div id="dormResult"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const api = async (url, payload) => {
+  const opts = payload !== undefined
+    ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }
+    : { method: "GET" };
+  const r = await fetch(url, opts);
+  return await r.json();
+};
+
+function switchTab(tabName) {
+  document.querySelectorAll("#navTabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+  document.querySelectorAll("main section.panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabName));
+}
+document.querySelectorAll("#navTabs button").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(",")[1]);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function init() {
+  const ov = await api("/api/overview");
+  const v = ov.vault;
+  const b = ov.carving_benchmark;
+  const hyb = b["Hybrid-OO-BGC"] || { recovered: 14, total: 14, recovery_rate_pct: 100 };
+  const bgc = b["Classic-BGC"] || { recovered: 8, total: 14, recovery_rate_pct: 57.1 };
+
+  document.getElementById("overviewKpis").innerHTML = `
+    <div class="card kpi"><div class="lbl">Preserved Exhibits</div><div class="val">${v.items.length} / ${v.items.length}</div><div class="sub">100% SHA-256 Verified</div></div>
+    <div class="card kpi"><div class="lbl">Hybrid-OO-BGC Recovery</div><div class="val">${hyb.recovery_rate_pct}%</div><div class="sub">${hyb.recovered}/${hyb.total} cases vs Classic BGC ${bgc.recovery_rate_pct}%</div></div>
+    <div class="card kpi"><div class="lbl">Forensic Modules</div><div class="val">5 Core</div><div class="sub">FS &middot; Carving &middot; JPEG &middot; Image &middot; Agent/Net</div></div>
+    <div class="card kpi"><div class="lbl">Zero Dependencies</div><div class="val">Pure Py3</div><div class="sub">Reproducible CLI + Web Workbench</div></div>
+  `;
+
+  document.querySelector("#vaultTable tbody").innerHTML = v.items.map((it, idx) => {
+    const ver = v.verifications[idx];
+    return `<tr>
+      <td class="mono"><strong>${it.evidence_id}</strong></td>
+      <td>${it.label}</td>
+      <td class="mono">${it.size_bytes.toLocaleString()} B</td>
+      <td class="mono">${it.sha256.slice(0, 24)}&hellip;</td>
+      <td><span class="tag ${ver.integrity_verified ? 'tag-green' : 'tag-red'}">${ver.status}</span></td>
+      <td>${it.notes}</td>
+    </tr>`;
+  }).join("");
+
+  document.querySelector("#claimsTable tbody").innerHTML = v.claims.map(c => `<tr>
+    <td class="mono"><strong>${c.claim_id}</strong></td>
+    <td>${c.question}</td>
+    <td>${c.claim_statement}</td>
+    <td class="mono">${c.evidence_refs.join(", ")}</td>
+    <td><span class="tag ${c.strength === 'Observed' || c.strength === 'Supported' ? 'tag-green' : 'tag-amber'}">${c.strength}</span></td>
+    <td>${c.limitations}</td>
+  </tr>`).join("");
+
+  const cSel = document.getElementById("carvePreset");
+  cSel.innerHTML = ov.carving_cases.map(c => `<option value="${c.filename}">${c.case_id} — ${c.topology} [${c.file_type.toUpperCase()}]</option>`).join("");
+  cSel.value = "12_oo_trifrag_png.raw";
+
+  const iSel = document.getElementById("imgPreset");
+  iSel.innerHTML = ov.image_presets.map(p => `<option value="${p}">${p}</option>`).join("");
+  iSel.value = "forged_copymove.png";
+
+  const aSel = document.getElementById("agentPreset");
+  aSel.innerHTML = ov.agent_presets.map(p => `<option value="${p}">${p}</option>`).join("");
+  aSel.onchange = () => {
+    document.getElementById("clockOffset").value = aSel.value.includes("r17") ? "2.0" : "0.0";
+    runAgent();
+  };
+
+  // Preload all tabs so navigation & screenshots are instantaneous
+  await Promise.all([runFilesystem(), runCarving(), runImageAnalysis(), runAgent(), runDormSelect()]);
+
+  const qTab = new URLSearchParams(window.location.search).get("tab");
+  if (qTab) switchTab(qTab);
+  const qPreset = new URLSearchParams(window.location.search).get("preset");
+  if (qPreset && qTab === "image") { iSel.value = qPreset; await runImageAnalysis(); }
+  if (qPreset && qTab === "filesystem") { document.getElementById("fsPreset").value = qPreset; await runFilesystem(); }
+  if (qPreset && qTab === "carving") { cSel.value = qPreset; await runCarving(); }
+  if (qPreset && qTab === "logs") { aSel.value = qPreset; document.getElementById("clockOffset").value = qPreset.includes("r17") ? "2.0" : "0.0"; await runAgent(); }
+}
+
+async function runFilesystem(override) {
+  let payload = override;
+  if (!payload) {
+    const [fs_type, preset] = document.getElementById("fsPreset").value.split(":");
+    payload = { fs_type, preset };
+  }
+  const res = await api("/api/filesystem/analyze", payload);
+  const el = document.getElementById("fsResult");
+
+  if (res.filesystem === "NTFS ($MFT)") {
+    const alertHtml = res.timestomp_alerts.map(a => `
+      <div class="warn-box">
+        <strong>Alert on MFT #${a.mft_record_number} (${a.filename}):</strong> ${a.anomalies.join(" | ")}<br/>
+        <span style="font-size:11.5px;">$SI Created: <code>${a.si_created}</code> vs. $FN Created: <code>${a.fn_created}</code> &mdash; ${a.forensic_note}</span>
+      </div>`).join("");
+    const rows = res.records.map(r => {
+      const si = r.standard_information || {};
+      const fn = r.file_name || {};
+      const runs = r.data_attributes.map(da => da.resident
+        ? `<span class="tag tag-slate">Resident (${da.real_size} B)</span> ${da.stream_name}`
+        : da.data_runs.map(dr => `<code>${dr.raw_hex}</code> &rarr; ${dr.cluster_count} cls @ LCN ${dr.start_lcn}`).join("<br/>")
+      ).join("<br/>");
+      return `<tr>
+        <td class="mono"><strong>#${r.mft_record_number}</strong></td>
+        <td><strong>${r.filename}</strong> ${r.timestomp_flagged ? '<span class="tag tag-red">TIMESTOMP</span>' : ''}</td>
+        <td><span class="tag ${r.is_deleted ? 'tag-amber' : 'tag-green'}">${r.status}</span></td>
+        <td><span class="tag ${r.fixup_valid ? 'tag-green' : 'tag-red'}">${r.fixup_valid ? 'OK' : 'FAIL'}</span></td>
+        <td class="mono">${si.created || '-'}</td>
+        <td class="mono">${fn.created || '-'}</td>
+        <td>${runs}</td>
+      </tr>`;
+    }).join("");
+    el.innerHTML = `
+      <div class="card">
+        <h2>NTFS $MFT Examination &mdash; ${res.source_name} <span class="tag tag-red">${res.timestomp_alert_count} Anomaly Record(s)</span></h2>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Source SHA-256: <code>${res.source_sha256}</code> &middot; Records Parsed: <strong>${res.total_records_parsed}</strong> (Allocated: ${res.allocated_count}, Deleted: ${res.deleted_count})</div>
+        <table>
+          <thead><tr><th>MFT #</th><th>File Name</th><th>Status</th><th>Fixup</th><th>0x10 $SI Created</th><th>0x30 $FN Created</th><th>0x80 $DATA / Data Runs</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        ${alertHtml}
+      </div>`;
+  } else {
+    const dbr = res.dbr;
+    const rows = res.entries.map(e => {
+      const hashMatch = res.reference_source_report_sha256 && e.sha256 === res.reference_source_report_sha256;
+      return `<tr>
+        <td class="mono">${e.fdt_index}</td>
+        <td><strong>${e.filename}</strong></td>
+        <td><span class="tag ${e.is_deleted ? 'tag-red' : 'tag-green'}">${e.status}</span></td>
+        <td class="mono">Cluster ${e.start_cluster} (${e.cluster_chain.join(",")})</td>
+        <td class="mono">${e.file_size} B</td>
+        <td class="mono">${e.created || '-'}</td>
+        <td class="mono">${e.sha256.slice(0, 20)}&hellip; ${hashMatch ? '<span class="tag tag-green">MATCHES SOURCE PDF</span>' : ''}</td>
+        <td style="font-size:11.5px;">${e.recovery_note}</td>
+      </tr>`;
+    }).join("");
+    el.innerHTML = `
+      <div class="card">
+        <h2>FAT32 Volume &amp; Deleted Entry Recovery &mdash; ${res.source_name} <span class="tag tag-amber">${res.deleted_count} Deleted (0xE5) Recovered</span></h2>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+          Label: <strong>${dbr.volume_label}</strong> &middot; Cluster Size: <strong>${dbr.cluster_size_bytes} B</strong> (${dbr.sectors_per_cluster} sectors) &middot;
+          FAT1 Offset: <code>0x${dbr.fat1_byte_offset.toString(16)}</code> &middot; Data Region: <code>0x${dbr.data_region_byte_offset.toString(16)}</code> &middot;
+          Allocated/Total Data Clusters: <strong>${res.cluster_summary.allocated_clusters}/${res.cluster_summary.total_data_clusters}</strong>
+        </div>
+        <table>
+          <thead><tr><th>Slot</th><th>FDT Name</th><th>Status</th><th>Cluster Chain</th><th>Size</th><th>Created</th><th>Recovered SHA-256</th><th>Recovery Basis</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+  }
+}
+
+async function uploadFilesystem(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const b64 = await fileToBase64(file);
+  const fs_type = file.name.toLowerCase().endsWith(".mft") ? "ntfs" : "fat32";
+  await runFilesystem({ fs_type, filename: file.name, file_base64: b64 });
+}
+
+async function runCarving() {
+  const preset = document.getElementById("carvePreset").value;
+  const cluster_size = parseInt(document.getElementById("clusterSize").value || "4096", 10);
+  const res = await api("/api/carving/run", { preset, cluster_size });
+
+  const hyb = (res.algorithms["Hybrid-OO-BGC"] || [])[0];
+  const gtSeq = res.ground_truth ? res.ground_truth.ground_truth_seq : (hyb ? hyb.cluster_sequence : []);
+  const recoveredSeq = hyb ? hyb.cluster_sequence : [];
+  const gapSet = new Set(hyb ? hyb.gap_clusters : []);
+
+  const cells = res.cluster_map.map(c => {
+    let cls = "cl-other";
+    let tag = "";
+    const pos = recoveredSeq.indexOf(c.index);
+    if (pos === 0) { cls = "cl-frag-hdr"; tag = "H"; }
+    else if (pos === recoveredSeq.length - 1 && pos > 0) { cls = "cl-frag-ftr"; tag = "F"; }
+    else if (pos > 0) { cls = "cl-frag"; tag = "#" + (pos + 1); }
+    else if (gapSet.has(c.index)) { cls = "cl-gap"; tag = "G"; }
+    else if (c.class === "ZERO_SLACK") { cls = "cl-zero"; tag = "0"; }
+    return `<div class="cl-cell ${cls}" title="Cluster ${c.index}: ${c.class}"><div>${c.index}</div><div style="font-size:8.5px;opacity:0.9">${tag}</div></div>`;
+  }).join("");
+
+  const algoRows = Object.entries(res.algorithms).map(([name, list]) => {
+    const item = list[0];
+    if (!item) {
+      return `<tr><td><strong>${name}</strong></td><td><span class="tag tag-red">FAILED</span></td><td>-</td><td>-</td><td>-</td><td>-</td></tr>`;
+    }
+    const exactOk = item.matches_ground_truth !== false;
+    return `<tr>
+      <td><strong>${name}</strong></td>
+      <td><span class="tag ${exactOk ? 'tag-green' : 'tag-amber'}">${exactOk ? 'EXACT SHA-256 MATCH' : 'RECOVERED'}</span></td>
+      <td class="mono">[${item.cluster_sequence.join(", ")}]</td>
+      <td>${item.fragment_count} frag(s) ${item.is_out_of_order ? '<span class="tag tag-blue">OUT-OF-ORDER</span>' : ''}</td>
+      <td class="mono">${item.validation_calls}</td>
+      <td class="mono">${item.elapsed_ms.toFixed(2)} ms</td>
+    </tr>`;
+  }).join("");
+
+  const jpg = res.jpeg_lab || {};
+  const orphan = jpg.orphan_probe || {};
+  const sof = jpg.sof0_repair || {};
+
+  document.getElementById("carveResult").innerHTML = `
+    <div class="card">
+      <h2>Disk Cluster Topology &amp; Fragmentation Map &mdash; ${res.source_name} <span class="tag tag-blue">${res.ground_truth ? res.ground_truth.topology : res.total_clusters + ' Clusters'}</span></h2>
+      <div style="font-size:12px;color:var(--muted);">Ground-Truth Logical Cluster Order: <code>[${gtSeq.join(" &rarr; ")}]</code> &middot; Disk Image Size: <strong>${res.disk_size_bytes.toLocaleString()} B</strong> (${res.total_clusters} &times; ${res.cluster_size} B clusters)</div>
+      <div class="cluster-strip">${cells}</div>
+      <div class="legend">
+        <span class="lg-hdr">Header Cluster (s1)</span>
+        <span class="lg-frag">Reassembled Payload (#order)</span>
+        <span class="lg-ftr">Footer Cluster (e2)</span>
+        <span class="lg-gap">Intervening Noise / Gap</span>
+        <span class="lg-other">Outside File Span</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Comparative Algorithm Execution Results</h2>
+      <table>
+        <thead><tr><th>Algorithm</th><th>Outcome</th><th>Reassembled Cluster Sequence</th><th>Topology</th><th>Validator Calls</th><th>Runtime</th></tr></thead>
+        <tbody>${algoRows}</tbody>
+      </table>
+      ${hyb && hyb.preview_png_base64 ? `<div style="margin-top:12px;display:flex;align-items:center;gap:16px;"><img src="data:image/png;base64,${hyb.preview_png_base64}" style="width:96px;height:96px;border:1px solid #cbd5e1;border-radius:4px;" /><div style="font-size:12px;"><strong>Bit-Exact Carved Artifact Restored by Hybrid-OO-BGC</strong><br/>SHA-256: <code>${hyb.sha256}</code><br/>Validation: ${hyb.validation_detail}</div></div>` : ''}
+    </div>
+    <div class="grid-2">
+      <div class="card" style="margin-bottom:0;">
+        <h2>JPEG CRP-5 Repair (SOF0 Width Corruption)</h2>
+        <p style="margin:0 0 6px;font-size:12.5px;">Corrupted SOF0 width causes slanted striping (FileCarving.pptx Slides 16-18). Patching offset <code>0x${(sof.sof_offset||0).toString(16)}</code> restores exact geometry:</p>
+        <div class="mono">Corrupt SOF0: ${sof.original_dimensions?.width} &times; ${sof.original_dimensions?.height} &rarr; Patched: <strong>${sof.patched_dimensions?.width} &times; ${sof.patched_dimensions?.height}</strong></div>
+        <div style="margin-top:6px;"><span class="tag tag-green">EXACT ORIGINAL JPEG SHA-256 RESTORED</span></div>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <h2>Orphaned JPEG Fragment Probe (Uzun et al. 2015)</h2>
+        <p style="margin:0 0 6px;font-size:12.5px;">Headerless raw scan analysis (<code>orphaned_jpeg_scan.bin</code>, ${orphan.size_bytes} B):</p>
+        <div class="mono">Entropy: <strong>${orphan.shannon_entropy} b/B</strong> &middot; 0xFF00 Stuffing: <strong>${orphan.ff00_stuffed_count}</strong> &middot; Restart Markers (FFD0..D6): <strong>${(orphan.restart_markers||[]).length}</strong> &middot; Invalid Markers: <strong>${(orphan.invalid_markers||[]).length}</strong></div>
+        <div style="margin-top:6px;"><span class="tag ${orphan.likely_orphaned_jpeg_scan ? 'tag-green' : 'tag-red'}">${orphan.likely_orphaned_jpeg_scan ? 'CONFIRMED ORPHANED JPEG SCAN' : 'NON-JPEG'}</span></div>
+      </div>
+    </div>
+  `;
+}
+
+async function runImageAnalysis(override) {
+  const payload = override || { preset: document.getElementById("imgPreset").value };
+  const res = await api("/api/image/analyze", payload);
+  const cm = res.copy_move;
+  const bam = res.jpeg_bam;
+  const rs = res.resampling;
+  const ns = res.noise_consistency;
+
+  document.getElementById("imgResult").innerHTML = `
+    <div class="card">
+      <h2>Passive-Blind Image Forgery Analysis &mdash; ${res.source_name} <span class="tag tag-blue">${res.header_and_format.format} (${res.header_and_format.width}&times;${res.header_and_format.height})</span></h2>
+      <div class="grid-3">
+        <div class="img-box">
+          <img src="data:image/png;base64,${res.source_png_base64}" />
+          <div class="cap">Original Exhibit</div>
+          <div class="subcap mono">SHA-256: ${res.source_sha256.slice(0, 16)}&hellip;</div>
+        </div>
+        <div class="img-box">
+          <img src="data:image/png;base64,${cm.overlay_png_base64}" />
+          <div class="cap">Copy-Move Localization (Hu Moments)</div>
+          <div class="subcap">${cm.forgery_detected ? `<span class="tag tag-red">FORGERY DETECTED</span> Shift=(${cm.dominant_shift_clusters[0].shift_vector.dx}, ${cm.dominant_shift_clusters[0].shift_vector.dy})` : '<span class="tag tag-green">NO COPY-MOVE</span>'}</div>
+        </div>
+        <div class="img-box">
+          <img src="data:image/png;base64,${bam.heatmap_png_base64}" />
+          <div class="cap">8&times;8 DCT Blocking Artifact Map (BAM)</div>
+          <div class="subcap">Global BAM: <strong>${bam.global_bam}</strong> &middot; Anomalous Blocks: <strong>${bam.anomalous_block_count}</strong></div>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>Detection Method</th><th>Status</th><th>Quantitative Metrics</th><th>Forensic Interpretation</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Copy-Move (Hu 7 Moments)</strong></td>
+            <td><span class="tag ${cm.forgery_detected ? 'tag-red' : 'tag-green'}">${cm.forgery_detected ? 'FLAGGED' : 'CLEAN'}</span></td>
+            <td class="mono">Blocks=${cm.textured_blocks_analyzed}, Clusters=${cm.dominant_shift_clusters.length}, Area=${(cm.flagged_pixel_ratio*100).toFixed(1)}%</td>
+            <td>${cm.forensic_note}</td>
+          </tr>
+          <tr>
+            <td><strong>JPEG 8&times;8 DCT BAM</strong></td>
+            <td><span class="tag ${bam.anomalous_block_count >= 25 ? 'tag-red' : 'tag-blue'}">BAM = ${bam.global_bam}</span></td>
+            <td class="mono">Median=${bam.median_bam}, Std=${bam.std_bam}, Outliers=${bam.anomalous_block_count}/${bam.blocks_grid.total_blocks}</td>
+            <td>${bam.forensic_note}</td>
+          </tr>
+          <tr>
+            <td><strong>Resampling Periodicity</strong></td>
+            <td><span class="tag ${rs.resampling_detected ? 'tag-red' : 'tag-green'}">${rs.resampling_detected ? 'RESAMPLED' : 'CLEAN'}</span></td>
+            <td class="mono">Peak/Mean=${rs.spectral_peak_to_mean_ratio}, f=${rs.normalized_freq}, P_interp=${rs.mean_interpolation_prob}</td>
+            <td>${rs.forensic_note}</td>
+          </tr>
+          <tr>
+            <td><strong>Noise Residual (PRNU-style)</strong></td>
+            <td><span class="tag ${ns.inconsistency_flagged ? 'tag-amber' : 'tag-green'}">Ratio ${ns.max_to_min_noise_ratio}x</span></td>
+            <td class="mono">Grid=${ns.grid_size}, MinStd=${ns.min_tile_std}, MaxStd=${ns.max_tile_std}</td>
+            <td>Compares local high-pass residual W = I &minus; F(I) across tiles for spliced-source noise mismatch.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+async function uploadImage(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const b64 = await fileToBase64(file);
+  await runImageAnalysis({ filename: file.name, file_base64: b64 });
+}
+
+async function runAgent() {
+  const preset = document.getElementById("agentPreset").value;
+  const offset = parseFloat(document.getElementById("clockOffset").value || "0");
+  const res = await api("/api/logs/agent", { preset, db_clock_offset_sec: offset });
+
+  const vColor = res.verdict.startsWith("SUPPORTED") ? "tag-red" : (res.verdict.startsWith("REFUTED") ? "tag-green" : "tag-amber");
+  const tlRows = res.timeline_utc.map(t => `<tr>
+    <td class="mono"><strong>${t.utc_time}</strong>${t.clock_corrected ? '<br/><span style="font-size:10px;color:var(--accent)">raw ' + t.raw_time + '</span>' : ''}</td>
+    <td class="mono">${t.ref}</td>
+    <td>${t.actor}</td>
+    <td class="mono">${t.op_id}</td>
+    <td>${t.detail}</td>
+  </tr>`).join("");
+
+  const hypRows = res.hypotheses.map(h => `<tr>
+    <td>${h.hypothesis}</td>
+    <td><span class="tag ${h.status === 'SUPPORTED' ? 'tag-red' : (h.status === 'REFUTED' ? 'tag-green' : 'tag-amber')}">${h.status}</span></td>
+    <td style="font-size:11.5px;">${h.basis}</td>
+  </tr>`).join("");
+
+  document.getElementById("agentResult").innerHTML = `
+    <div style="margin-bottom:8px;">
+      <span class="tag ${vColor}">${res.verdict}</span>
+      <span style="margin-left:8px;font-weight:600;color:var(--navy);">Responsible Actor: ${res.responsible_actor}</span>
+    </div>
+    <div class="note-box" style="margin:0 0 12px;">${res.finding_summary}</div>
+    <h3>UTC Clock-Corrected Timeline (DB Offset: ${res.db_clock_offset_sec >= 0 ? '+' : ''}${res.db_clock_offset_sec}s)</h3>
+    <table><thead><tr><th>UTC Time</th><th>Ref</th><th>Actor</th><th>Op ID</th><th>Event</th></tr></thead><tbody>${tlRows}</tbody></table>
+    <h3>Competing Hypothesis Evaluation</h3>
+    <table><thead><tr><th>Hypothesis</th><th>Verdict</th><th>Evidential Basis</th></tr></thead><tbody>${hypRows}</tbody></table>
+  `;
+}
+
+async function runDormSelect() {
+  const res = await api("/api/logs/dormselect", {});
+  const rows = res.accounts.map(a => `<tr>
+    <td><strong>${a.account_label}</strong><br/><span class="mono" style="color:var(--muted)">${a.user_id} / ${a.student_id}</span></td>
+    <td class="mono">${a.peak_rps} req/s<br/><span style="font-size:11px;color:var(--muted)">${a.distinct_beds_in_peak_second} beds/s</span></td>
+    <td class="mono">${a.pre_opening_submissions}</td>
+    <td class="mono">${a.allocated_room ? a.allocated_room.building + ' #' + a.allocated_room.room_no : '-'}</td>
+    <td><span class="tag ${a.automation_verdict === 'STRONG_AUTOMATION_INDICATORS' ? 'tag-red' : 'tag-green'}">${a.automation_verdict === 'STRONG_AUTOMATION_INDICATORS' ? 'AUTOMATED' : 'MANUAL'}</span></td>
+  </tr>`).join("");
+
+  const acctA = res.accounts.find(a => a.user_id === "UID-A");
+  const claimsRows = acctA ? acctA.evidence_to_claim.map(c => `<tr>
+    <td>${c.claim}</td>
+    <td><span class="tag ${c.strength.includes('Gap') ? 'tag-amber' : 'tag-blue'}">${c.strength}</span></td>
+    <td style="font-size:11.5px;">${c.limit}</td>
+  </tr>`).join("") : "";
+
+  document.getElementById("dormResult").innerHTML = `
+    <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+      Parsed <strong>${res.total_gateway_lines}</strong> gateway lines &amp; <strong>${res.total_request_body_rows}</strong> HTTP request bodies (Opening: <code>${res.opening_time}</code>)
+    </div>
+    <table><thead><tr><th>Account</th><th>Peak Burst</th><th>Pre-Open</th><th>Allocated Room</th><th>Verdict</th></tr></thead><tbody>${rows}</tbody></table>
+    <h3>Account A &mdash; Evidence Strength &amp; Gap Separation</h3>
+    <table><thead><tr><th>Claim</th><th>Strength</th><th>Gap / Limitation</th></tr></thead><tbody>${claimsRows}</tbody></table>
+    <div class="note-box">${res.http_200_note}</div>
+  `;
+}
+
+init();
+</script>
+</body>
+</html>

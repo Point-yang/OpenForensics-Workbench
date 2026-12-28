@@ -1,0 +1,1421 @@
+{
+  "carving": {
+    "carving_cases": [
+      {
+        "case_id": "01_contiguous_png",
+        "file_type": "png",
+        "topology": "Contiguous (k=1, G=0)",
+        "category": "Contiguous (k=1)",
+        "gap_size": 0,
+        "fragment_count": 1,
+        "is_out_of_order": false,
+        "ground_truth_seq": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "results": {
+          "Signature-Contiguous": {
+            "recovered_exact": true,
+            "elapsed_ms": 0.643,
+            "validation_calls": 1,
+            "recovered_seq": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          "Classic-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 0.495,
+            "validation_calls": 1,
+            "recovered_seq": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          "Fast-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 2.004,
+            "validation_calls": 1,
+            "recovered_seq": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          "Hybrid-OO-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 2.543,
+            "validation_calls": 1,
+            "recovered_seq": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "02_bifrag_png_g1",
+        "file_type": "png",
+        "topology": "In-Order Bi-Frag (G=1)",
+        "category": "In-Order Bi-Frag (k=2)",
+        "gap_size": 1,
+        "fragment_count": 2,
+        "is_out_of_order": false,
+        "ground_truth_seq": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "results": {
+          "Signature-Contiguous": {
+            "recovered_exact": false,
+            "elapsed_ms": 0.463,
+            "validation_calls": 0,
+            "recovered_seq": []
+          },
+          "Classic-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 0.842,
+            "validation_calls": 3,
+            "recovered_seq": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          "Fast-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 7.203,
+            "validation_calls": 17,
+            "recovered_seq": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          "Hybrid-OO-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 8.119,
+            "validation_calls": 14,
+            "recovered_seq": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "03_bifrag_png_g4",
+        "file_type": "png",
+        "topology": "In-Order Bi-Frag (G=4)",
+        "category": "In-Order Bi-Frag (k=2)",
+        "gap_size": 4,
+        "fragment_count": 2,
+        "is_out_of_order": false,
+        "ground_truth_seq": [
+          1,
+          2,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "results": {
+          "Signature-Contiguous": {
+            "recovered_exact": false,
+            "elapsed_ms": 0.489,
+            "validation_calls": 0,
+            "recovered_seq": []
+          },
+          "Classic-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 13.516,
+            "validation_calls": 36,
+            "recovered_seq": [
+              1,
+              2,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          "Fast-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 17.616,
+            "validation_calls": 57,
+            "recovered_seq": [
+              1,
+              2,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          "Hybrid-OO-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 8.055,
+            "validation_calls": 17,
+            "recovered_seq": [
+              1,
+              2,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "04_bifrag_png_g8",
+        "file_type": "png",
+        "topology": "In-Order Bi-Frag (G=8)",
+        "category": "In-Order Bi-Frag (k=2)",
+        "gap_size": 8,
+        "fragment_count": 2,
+        "is_out_of_order": false,
+        "ground_truth_seq": [
+          1,
+          2,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "results": {
+          "Signature-Contiguous": {
+            "recovered_exact": false,
+            "elapsed_ms": 0.32,
+            "validation_calls": 0,
+            "recovered_seq": []
+          },
+          "Classic-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 12.255,
+            "validation_calls": 94,
+            "recovered_seq": [
+              1,
+              2,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          "Fast-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 9.271,
+            "validation_calls": 23,
+            "recovered_seq": [
+              1,
+              2,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          "Hybrid-OO-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 4.939,
+            "validation_calls": 5,
+            "recovered_seq": [
+              1,
+              2,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "05_bifrag_png_g16",
+        "file_type": "png",
+        "topology": "In-Order Bi-Frag (G=16)",
+        "category": "In-Order Bi-Frag (k=2)",
+        "gap_size": 16,
+        "fragment_count": 2,
+        "is_out_of_order": false,
+        "ground_truth_seq": [
+          1,
+          2,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "results": {
+          "Signature-Contiguous": {
+            "recovered_exact": false,
+            "elapsed_ms": 1.734,
+            "validation_calls": 0,
+            "recovered_seq": []
+          },
+          "Classic-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 54.608,
+            "validation_calls": 258,
+            "recovered_seq": [
+              1,
+              2,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26
+            ]
+          },
+          "Fast-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 27.152,
+            "validation_calls": 131,
+            "recovered_seq": [
+              1,
+              2,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26
+            ]
+          },
+          "Hybrid-OO-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 10.058,
+            "validation_calls": 23,
+            "recovered_seq": [
+              1,
+              2,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "06_bifrag_png_g32",
+        "file_type": "png",
+        "topology": "In-Order Bi-Frag (G=32)",
+        "category": "In-Order Bi-Frag (k=2)",
+        "gap_size": 32,
+        "fragment_count": 2,
+        "is_out_of_order": false,
+        "ground_truth_seq": [
+          1,
+          2,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42
+        ],
+        "results": {
+          "Signature-Contiguous": {
+            "recovered_exact": false,
+            "elapsed_ms": 0.918,
+            "validation_calls": 0,
+            "recovered_seq": []
+          },
+          "Classic-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 167.62,
+            "validation_calls": 778,
+            "recovered_seq": [
+              1,
+              2,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42
+            ]
+          },
+          "Fast-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 53.405,
+            "validation_calls": 243,
+            "recovered_seq": [
+              1,
+              2,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42
+            ]
+          },
+          "Hybrid-OO-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 13.576,
+            "validation_calls": 23,
+            "recovered_seq": [
+              1,
+              2,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "07_bifrag_zip_g6",
+        "file_type": "zip",
+        "topology": "In-Order Bi-Frag (G=6)",
+        "category": "In-Order Bi-Frag (k=2)",
+        "gap_size": 6,
+        "fragment_count": 2,
+        "is_out_of_order": false,
+        "ground_truth_seq": [
+          1,
+          2,
+          9,
+          10,
+          11
+        ],
+        "results": {
+          "Signature-Contiguous": {
+            "recovered_exact": false,
+            "elapsed_ms": 0.305,
+            "validation_calls": 0,
+            "recovered_seq": []
+          },
+          "Classic-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 1.22,
+            "validation_calls": 38,
+            "recovered_seq": [
+              1,
+              2,
+              9,
+              10,
+              11
+            ]
+          },
+          "Fast-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 3.031,
+            "validation_calls": 31,
+            "recovered_seq": [
+              1,
+              2,
+              9,
+              10,
+              11
+            ]
+          },
+          "Hybrid-OO-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 4.314,
+            "validation_calls": 8,
+            "recovered_seq": [
+              1,
+              2,
+              9,
+              10,
+              11
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "08_bifrag_bmp_g4",
+        "file_type": "bmp",
+        "topology": "In-Order Bi-Frag (G=4)",
+        "category": "In-Order Bi-Frag (k=2)",
+        "gap_size": 4,
+        "fragment_count": 2,
+        "is_out_of_order": false,
+        "ground_truth_seq": [
+          1,
+          2,
+          7,
+          8
+        ],
+        "results": {
+          "Signature-Contiguous": {
+            "recovered_exact": false,
+            "elapsed_ms": 0.139,
+            "validation_calls": 1,
+            "recovered_seq": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "Classic-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 0.674,
+            "validation_calls": 16,
+            "recovered_seq": [
+              1,
+              2,
+              7,
+              8
+            ]
+          },
+          "Fast-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 1.994,
+            "validation_calls": 10,
+            "recovered_seq": [
+              1,
+              2,
+              7,
+              8
+            ]
+          },
+          "Hybrid-OO-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 2.684,
+            "validation_calls": 88,
+            "recovered_seq": [
+              1,
+              2,
+              7,
+              8
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "09_oo_bifrag_png_rev",
+        "file_type": "png",
+        "topology": "Out-of-Order Reverse Bi-Frag (s2 < s1)",
+        "category": "Out-of-Order Bi-Frag (k=2)",
+        "gap_size": 3,
+        "fragment_count": 2,
+        "is_out_of_order": true,
+        "ground_truth_seq": [
+          12,
+          13,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "results": {
+          "Signature-Contiguous": {
+            "recovered_exact": false,
+            "elapsed_ms": 0.194,
+            "validation_calls": 0,
+            "recovered_seq": []
+          },
+          "Classic-BGC": {
+            "recovered_exact": false,
+            "elapsed_ms": 0.176,
+            "validation_calls": 0,
+            "recovered_seq": []
+          },
+          "Fast-BGC": {
+            "recovered_exact": false,
+            "elapsed_ms": 2.375,
+            "validation_calls": 0,
+            "recovered_seq": []
+          },
+          "Hybrid-OO-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 3.143,
+            "validation_calls": 4,
+            "recovered_seq": [
+              12,
+              13,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "10_oo_bifrag_zip_rev",
+        "file_type": "zip",
+        "topology": "Out-of-Order Reverse Bi-Frag (s2 < s1)",
+        "category": "Out-of-Order Bi-Frag (k=2)",
+        "gap_size": 4,
+        "fragment_count": 2,
+        "is_out_of_order": true,
+        "ground_truth_seq": [
+          8,
+          9,
+          1,
+          2,
+          3
+        ],
+        "results": {
+          "Signature-Contiguous": {
+            "recovered_exact": false,
+            "elapsed_ms": 0.117,
+            "validation_calls": 0,
+            "recovered_seq": []
+          },
+          "Classic-BGC": {
+            "recovered_exact": false,
+            "elapsed_ms": 0.114,
+            "validation_calls": 0,
+            "recovered_seq": []
+          },
+          "Fast-BGC": {
+            "recovered_exact": false,
+            "elapsed_ms": 1.472,
+            "validation_calls": 0,
+            "recovered_seq": []
+          },
+          "Hybrid-OO-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 3.411,
+            "validation_calls": 1,
+            "recovered_seq": [
+              8,
+              9,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "11_oo_bifrag_bmp_rev",
+        "file_type": "bmp",
+        "topology": "Out-of-Order Reverse Bi-Frag (s2 < s1)",
+        "category": "Out-of-Order Bi-Frag (k=2)",
+        "gap_size": 3,
+        "fragment_count": 2,
+        "is_out_of_order": true,
+        "ground_truth_seq": [
+          6,
+          7,
+          1,
+          2
+        ],
+        "results": {
+          "Signature-Contiguous": {
+            "recovered_exact": false,
+            "elapsed_ms": 0.104,
+            "validation_calls": 0,
+            "recovered_seq": []
+          },
+          "Classic-BGC": {
+            "recovered_exact": false,
+            "elapsed_ms": 0.095,
+            "validation_calls": 0,
+            "recovered_seq": []
+          },
+          "Fast-BGC": {
+            "recovered_exact": false,
+            "elapsed_ms": 1.231,
+            "validation_calls": 0,
+            "recovered_seq": []
+          },
+          "Hybrid-OO-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 2.355,
+            "validation_calls": 75,
+            "recovered_seq": [
+              6,
+              7,
+              1,
+              2
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "12_oo_trifrag_png",
+        "file_type": "png",
+        "topology": "Out-of-Order 3-Fragment (k=3)",
+        "category": "Multi-Frag Out-of-Order (k=3..4)",
+        "gap_size": 3,
+        "fragment_count": 3,
+        "is_out_of_order": true,
+        "ground_truth_seq": [
+          13,
+          1,
+          2,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "results": {
+          "Signature-Contiguous": {
+            "recovered_exact": false,
+            "elapsed_ms": 0.226,
+            "validation_calls": 0,
+            "recovered_seq": []
+          },
+          "Classic-BGC": {
+            "recovered_exact": false,
+            "elapsed_ms": 0.201,
+            "validation_calls": 0,
+            "recovered_seq": []
+          },
+          "Fast-BGC": {
+            "recovered_exact": false,
+            "elapsed_ms": 2.846,
+            "validation_calls": 0,
+            "recovered_seq": []
+          },
+          "Hybrid-OO-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 23.644,
+            "validation_calls": 83,
+            "recovered_seq": [
+              13,
+              1,
+              2,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "13_oo_quadfrag_zip",
+        "file_type": "zip",
+        "topology": "Out-of-Order 4-Fragment (k=4)",
+        "category": "Multi-Frag Out-of-Order (k=3..4)",
+        "gap_size": 4,
+        "fragment_count": 4,
+        "is_out_of_order": true,
+        "ground_truth_seq": [
+          3,
+          8,
+          1,
+          5,
+          6
+        ],
+        "results": {
+          "Signature-Contiguous": {
+            "recovered_exact": false,
+            "elapsed_ms": 0.215,
+            "validation_calls": 0,
+            "recovered_seq": []
+          },
+          "Classic-BGC": {
+            "recovered_exact": false,
+            "elapsed_ms": 0.327,
+            "validation_calls": 0,
+            "recovered_seq": []
+          },
+          "Fast-BGC": {
+            "recovered_exact": false,
+            "elapsed_ms": 1.462,
+            "validation_calls": 0,
+            "recovered_seq": []
+          },
+          "Hybrid-OO-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 61.687,
+            "validation_calls": 50,
+            "recovered_seq": [
+              3,
+              8,
+              1,
+              5,
+              6
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "14_oo_trifrag_bmp",
+        "file_type": "bmp",
+        "topology": "Out-of-Order 3-Fragment (k=3)",
+        "category": "Multi-Frag Out-of-Order (k=3..4)",
+        "gap_size": 2,
+        "fragment_count": 3,
+        "is_out_of_order": true,
+        "ground_truth_seq": [
+          3,
+          5,
+          6,
+          1
+        ],
+        "results": {
+          "Signature-Contiguous": {
+            "recovered_exact": false,
+            "elapsed_ms": 0.104,
+            "validation_calls": 1,
+            "recovered_seq": [
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "Classic-BGC": {
+            "recovered_exact": false,
+            "elapsed_ms": 0.138,
+            "validation_calls": 1,
+            "recovered_seq": [
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "Fast-BGC": {
+            "recovered_exact": false,
+            "elapsed_ms": 1.116,
+            "validation_calls": 1,
+            "recovered_seq": [
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "Hybrid-OO-BGC": {
+            "recovered_exact": true,
+            "elapsed_ms": 2.056,
+            "validation_calls": 62,
+            "recovered_seq": [
+              3,
+              5,
+              6,
+              1
+            ]
+          }
+        }
+      }
+    ],
+    "summary": {
+      "Signature-Contiguous": {
+        "recovered": 1,
+        "total": 14,
+        "total_calls": 3,
+        "total_ms": 5.97,
+        "by_cat": {
+          "Contiguous (k=1)": {
+            "ok": 1,
+            "total": 1
+          },
+          "In-Order Bi-Frag (k=2)": {
+            "ok": 0,
+            "total": 7
+          },
+          "Out-of-Order Bi-Frag (k=2)": {
+            "ok": 0,
+            "total": 3
+          },
+          "Multi-Frag Out-of-Order (k=3..4)": {
+            "ok": 0,
+            "total": 3
+          }
+        },
+        "recovery_rate_pct": 7.1
+      },
+      "Classic-BGC": {
+        "recovered": 8,
+        "total": 14,
+        "total_calls": 1225,
+        "total_ms": 252.282,
+        "by_cat": {
+          "Contiguous (k=1)": {
+            "ok": 1,
+            "total": 1
+          },
+          "In-Order Bi-Frag (k=2)": {
+            "ok": 7,
+            "total": 7
+          },
+          "Out-of-Order Bi-Frag (k=2)": {
+            "ok": 0,
+            "total": 3
+          },
+          "Multi-Frag Out-of-Order (k=3..4)": {
+            "ok": 0,
+            "total": 3
+          }
+        },
+        "recovery_rate_pct": 57.1
+      },
+      "Fast-BGC": {
+        "recovered": 8,
+        "total": 14,
+        "total_calls": 514,
+        "total_ms": 132.178,
+        "by_cat": {
+          "Contiguous (k=1)": {
+            "ok": 1,
+            "total": 1
+          },
+          "In-Order Bi-Frag (k=2)": {
+            "ok": 7,
+            "total": 7
+          },
+          "Out-of-Order Bi-Frag (k=2)": {
+            "ok": 0,
+            "total": 3
+          },
+          "Multi-Frag Out-of-Order (k=3..4)": {
+            "ok": 0,
+            "total": 3
+          }
+        },
+        "recovery_rate_pct": 57.1
+      },
+      "Hybrid-OO-BGC": {
+        "recovered": 14,
+        "total": 14,
+        "total_calls": 454,
+        "total_ms": 150.582,
+        "by_cat": {
+          "Contiguous (k=1)": {
+            "ok": 1,
+            "total": 1
+          },
+          "In-Order Bi-Frag (k=2)": {
+            "ok": 7,
+            "total": 7
+          },
+          "Out-of-Order Bi-Frag (k=2)": {
+            "ok": 3,
+            "total": 3
+          },
+          "Multi-Frag Out-of-Order (k=3..4)": {
+            "ok": 3,
+            "total": 3
+          }
+        },
+        "recovery_rate_pct": 100.0
+      }
+    },
+    "jpeg_sof0_repair": {
+      "original_dims": {
+        "width": 112,
+        "height": 128
+      },
+      "patched_dims": {
+        "width": 128,
+        "height": 128
+      },
+      "exact_sha256_restored": true
+    },
+    "orphaned_jpeg_probe": {
+      "size_bytes": 1694,
+      "shannon_entropy": 7.8144,
+      "chi_square": 435.3,
+      "ff00_stuffed_count": 4,
+      "expected_ff00_approx": 6.6,
+      "restart_markers": [
+        {
+          "offset": 140,
+          "marker": "FFD0"
+        },
+        {
+          "offset": 381,
+          "marker": "FFD1"
+        },
+        {
+          "offset": 654,
+          "marker": "FFD2"
+        },
+        {
+          "offset": 861,
+          "marker": "FFD3"
+        },
+        {
+          "offset": 1060,
+          "marker": "FFD4"
+        },
+        {
+          "offset": 1304,
+          "marker": "FFD5"
+        },
+        {
+          "offset": 1518,
+          "marker": "FFD6"
+        }
+      ],
+      "invalid_markers": [],
+      "likely_orphaned_jpeg_scan": true,
+      "diagnosis": "Consistent with orphaned JPEG entropy-coded scan fragment (high entropy, valid 0xFF00 byte stuffing, zero unescaped markers)."
+    }
+  },
+  "filesystem": {
+    "fat32_deleted_recovered": 2,
+    "fat32_entries": [
+      {
+        "fdt_index": 0,
+        "status": "ACTIVE",
+        "is_deleted": false,
+        "filename": "README.TXT",
+        "attributes": "0x20",
+        "is_directory": false,
+        "start_cluster": 3,
+        "cluster_chain": [
+          3
+        ],
+        "file_size": 101,
+        "created": "2026-10-17 08:10:00",
+        "modified": "2026-10-17 08:10:00",
+        "accessed": "2026-10-17 00:00:00",
+        "sha256": "6dac8f1a4dc82c16b48737e93f736f2aa3d8228b95521a59a6a089624f484d40",
+        "recovery_note": "FAT chain traversed"
+      },
+      {
+        "fdt_index": 1,
+        "status": "DELETED (0xE5)",
+        "is_deleted": true,
+        "filename": "?EPORT.PDF",
+        "attributes": "0x20",
+        "is_directory": false,
+        "start_cluster": 4,
+        "cluster_chain": [
+          4,
+          5
+        ],
+        "file_size": 1406,
+        "created": "2026-10-17 08:47:22",
+        "modified": "2026-10-17 08:47:22",
+        "accessed": "2026-10-17 00:00:00",
+        "sha256": "edefa2f3f3f8ab2af25eecf25894144da7c41540cf1875afe957455f1b465709",
+        "recovery_note": "FAT entries zeroed on delete; contiguous recovery from FDT start cluster"
+      },
+      {
+        "fdt_index": 2,
+        "status": "DELETED (0xE5)",
+        "is_deleted": true,
+        "filename": "?ECRET.TXT",
+        "attributes": "0x20",
+        "is_directory": false,
+        "start_cluster": 7,
+        "cluster_chain": [
+          7
+        ],
+        "file_size": 131,
+        "created": "2026-10-17 08:49:10",
+        "modified": "2026-10-17 08:49:10",
+        "accessed": "2026-10-17 00:00:00",
+        "sha256": "18162c887922ede966c6136ec9c0fbd881af642c0a8ebc4608371ce6be3ff902",
+        "recovery_note": "FAT entries zeroed on delete; contiguous recovery from FDT start cluster"
+      }
+    ],
+    "ntfs_records": 4,
+    "ntfs_timestomp_alerts": [
+      {
+        "mft_record_number": 41,
+        "filename": "exfil_stage.bin",
+        "anomalies": [
+          "TIMESTOMP_SUSPECTED: $SI Created (2026-01-15 08:00:00 UTC) precedes $FN Created (2026-07-14 23:12:44 UTC) by 180.6 days.",
+          "PRECISION_ANOMALY: $SI Created has zero sub-second ticks while $FN retains NTFS driver precision."
+        ],
+        "si_created": "2026-01-15 08:00:00 UTC",
+        "fn_created": "2026-07-14 23:12:44 UTC",
+        "forensic_note": "$SI-$FN mismatch is a strong indicator of user-mode SetFileTime() manipulation, but must be corroborated with $UsnJrnl, $LogFile, and Prefetch before proving intent."
+      },
+      {
+        "mft_record_number": 43,
+        "filename": "cover_note.txt",
+        "anomalies": [
+          "ALTERNATE_DATA_STREAM: 2 $DATA streams present."
+        ],
+        "si_created": "2026-07-14 15:30:12 UTC",
+        "fn_created": "2026-07-14 15:30:12 UTC",
+        "forensic_note": "$SI-$FN mismatch is a strong indicator of user-mode SetFileTime() manipulation, but must be corroborated with $UsnJrnl, $LogFile, and Prefetch before proving intent."
+      }
+    ]
+  },
+  "image_forensics": {
+    "authentic_scene.png": {
+      "format": "PNG",
+      "cmfd_detected": false,
+      "cmfd_clusters": [],
+      "cmfd_ratio": 0.0,
+      "bam_global": 123.964,
+      "bam_std": 23.532,
+      "bam_anomalies": 14,
+      "resampling_detected": false,
+      "resampling_peak_ratio": 5.6,
+      "noise_ratio": 1.37
+    },
+    "forged_copymove.png": {
+      "format": "PNG",
+      "cmfd_detected": true,
+      "cmfd_clusters": [
+        {
+          "shift_vector": {
+            "dx": 52,
+            "dy": 36
+          },
+          "matched_block_pairs": 12,
+          "mean_feature_distance": 0.1218
+        }
+      ],
+      "cmfd_ratio": 0.0469,
+      "bam_global": 124.467,
+      "bam_std": 30.818,
+      "bam_anomalies": 21,
+      "resampling_detected": true,
+      "resampling_peak_ratio": 7.229,
+      "noise_ratio": 1.57
+    },
+    "forged_resampled.png": {
+      "format": "PNG",
+      "cmfd_detected": true,
+      "cmfd_clusters": [
+        {
+          "shift_vector": {
+            "dx": 16,
+            "dy": 0
+          },
+          "matched_block_pairs": 13,
+          "mean_feature_distance": 0.456
+        }
+      ],
+      "cmfd_ratio": 0.0469,
+      "bam_global": 84.737,
+      "bam_std": 22.66,
+      "bam_anomalies": 26,
+      "resampling_detected": true,
+      "resampling_peak_ratio": 27.36,
+      "noise_ratio": 1.779
+    },
+    "authentic_photo.jpg": {
+      "format": "JPEG",
+      "cmfd_detected": false,
+      "cmfd_clusters": [],
+      "cmfd_ratio": 0.0,
+      "bam_global": 29.869,
+      "bam_std": 14.861,
+      "bam_anomalies": 6,
+      "resampling_detected": false,
+      "resampling_peak_ratio": 6.574,
+      "noise_ratio": 3.23
+    },
+    "forged_bam_smoothed.png": {
+      "format": "PNG",
+      "cmfd_detected": false,
+      "cmfd_clusters": [],
+      "cmfd_ratio": 0.0,
+      "bam_global": 49.162,
+      "bam_std": 53.237,
+      "bam_anomalies": 36,
+      "resampling_detected": false,
+      "resampling_peak_ratio": 5.094,
+      "noise_ratio": 5.541
+    }
+  },
+  "dormselect": {
+    "accounts": [
+      {
+        "user_id": "UID-A",
+        "account_label": "Account A",
+        "student_id": "2025010099",
+        "department": "School of Computer Science",
+        "xff_ips": [
+          "203.0.113.45"
+        ],
+        "total_body_submissions": 37,
+        "pre_opening_submissions": 36,
+        "post_opening_submissions": 1,
+        "distinct_bed_ids_total": 25,
+        "peak_second": "2026-07-15 09:32:12",
+        "peak_rps": 36,
+        "distinct_beds_in_peak_second": 25,
+        "gateway_inferred_outcomes": {
+          "REJECTED_NOT_OPEN (system not open)": 36,
+          "SELECTION_SUCCEEDED (business success)": 1,
+          "REJECTED_BED_TAKEN": 5
+        },
+        "allocated_room": {
+          "building": "Bldg-07",
+          "room_no": "412",
+          "group": "Graduate-North"
+        },
+        "automation_verdict": "STRONG_AUTOMATION_INDICATORS",
+        "strong_indicators": [
+          "High burst rate: 36 req/s at 2026-07-15 09:32:12 (human baseline <= 2-3 req/s)",
+          "Multi-target concurrency: 25 distinct bedIds requested in 1 second",
+          "Pre-opening API invocation: 36 submission(s) sent before 2026-07-15 10:00:00",
+          "Non-browser User-Agent observed in gateway log: ['node']"
+        ],
+        "evidence_to_claim": [
+          {
+            "claim": "Account A sent automated selection bursts",
+            "strength": "Supported (Inferred)",
+            "evidence": "E1 request bodies (36 req/s, 25 beds/s, 36 pre-open)",
+            "limit": "Links requests to UID/account only; does not identify physical person at keyboard."
+          },
+          {
+            "claim": "Account A was allocated room 412",
+            "strength": "Observed (Results Table E3)",
+            "evidence": "E2 (UID UID-A -> 2025010099) + E3 allocation row",
+            "limit": "E3 lists room number without bedId, allocation timestamp, or winning request ID."
+          },
+          {
+            "claim": "The automated script directly won the specific room in E3",
+            "strength": "Gap / Not Independently Proven",
+            "evidence": "Gateway HTTP 200 size=279 count=1",
+            "limit": "Gateway log omits request body (bedId), and E3 omits bedId & timestamp; a database allocation audit log linking (userId, bedId, timestamp) is required to close this gap."
+          }
+        ]
+      },
+      {
+        "user_id": "UID-B",
+        "account_label": "Account B",
+        "student_id": "2025010142",
+        "department": "School of Information & Communication",
+        "xff_ips": [
+          "198.51.100.18"
+        ],
+        "total_body_submissions": 1,
+        "pre_opening_submissions": 0,
+        "post_opening_submissions": 1,
+        "distinct_bed_ids_total": 1,
+        "peak_second": "2026-07-15 10:01:14",
+        "peak_rps": 1,
+        "distinct_beds_in_peak_second": 1,
+        "gateway_inferred_outcomes": {
+          "SELECTION_SUCCEEDED (business success)": 1
+        },
+        "allocated_room": {
+          "building": "Bldg-07",
+          "room_no": "518",
+          "group": "Graduate-North"
+        },
+        "automation_verdict": "CONSISTENT_WITH_MANUAL",
+        "strong_indicators": [],
+        "evidence_to_claim": [
+          {
+            "claim": "Account B sent automated selection bursts",
+            "strength": "Not Supported",
+            "evidence": "E1 request bodies (1 req/s, 1 beds/s, 0 pre-open)",
+            "limit": "Links requests to UID/account only; does not identify physical person at keyboard."
+          },
+          {
+            "claim": "Account B was allocated room 518",
+            "strength": "Observed (Results Table E3)",
+            "evidence": "E2 (UID UID-B -> 2025010142) + E3 allocation row",
+            "limit": "E3 lists room number without bedId, allocation timestamp, or winning request ID."
+          },
+          {
+            "claim": "The automated script directly won the specific room in E3",
+            "strength": "Gap / Not Independently Proven",
+            "evidence": "Gateway HTTP 200 size=279 count=1",
+            "limit": "Gateway log omits request body (bedId), and E3 omits bedId & timestamp; a database allocation audit log linking (userId, bedId, timestamp) is required to close this gap."
+          }
+        ]
+      },
+      {
+        "user_id": "UID-C",
+        "account_label": "Account C",
+        "student_id": "2025010208",
+        "department": "School of Electronic Science",
+        "xff_ips": [
+          "198.51.100.77"
+        ],
+        "total_body_submissions": 2,
+        "pre_opening_submissions": 0,
+        "post_opening_submissions": 2,
+        "distinct_bed_ids_total": 2,
+        "peak_second": "2026-07-15 10:00:05",
+        "peak_rps": 1,
+        "distinct_beds_in_peak_second": 1,
+        "gateway_inferred_outcomes": {
+          "REJECTED_BED_TAKEN": 1,
+          "SELECTION_SUCCEEDED (business success)": 1
+        },
+        "allocated_room": {
+          "building": "Bldg-09",
+          "room_no": "305",
+          "group": "Graduate-North"
+        },
+        "automation_verdict": "CONSISTENT_WITH_MANUAL",
+        "strong_indicators": [],
+        "evidence_to_claim": [
+          {
+            "claim": "Account C sent automated selection bursts",
+            "strength": "Not Supported",
+            "evidence": "E1 request bodies (1 req/s, 1 beds/s, 0 pre-open)",
+            "limit": "Links requests to UID/account only; does not identify physical person at keyboard."
+          },
+          {
+            "claim": "Account C was allocated room 305",
+            "strength": "Observed (Results Table E3)",
+            "evidence": "E2 (UID UID-C -> 2025010208) + E3 allocation row",
+            "limit": "E3 lists room number without bedId, allocation timestamp, or winning request ID."
+          },
+          {
+            "claim": "The automated script directly won the specific room in E3",
+            "strength": "Gap / Not Independently Proven",
+            "evidence": "Gateway HTTP 200 size=279 count=1",
+            "limit": "Gateway log omits request body (bedId), and E3 omits bedId & timestamp; a database allocation audit log linking (userId, bedId, timestamp) is required to close this gap."
+          }
+        ]
+      }
+    ]
+  },
+  "agent_forensics": {
+    "agent_case_r17.json": {
+      "verdict": "SUPPORTED_AGENT_CAUSED_LOSS",
+      "responsible_actor": "Agent run R17",
+      "finding_summary": "Claim Supported: Agent run R17 caused the data loss in contacts_db.contacts via committed operation Q42/TX42 (corroborated by E3-1, E3-2, E4), violating the user's freeze instruction (E1)."
+    },
+    "agent_case_r18_assignment2.json": {
+      "verdict": "REFUTED_CLEANUP_JOB_CAUSED_LOSS",
+      "responsible_actor": "Cleanup job J18",
+      "finding_summary": "Claim Refuted for R18: Although R18 made an unauthorized deletion request (D18), that operation was cancelled (ROLLBACK) and did NOT change the data. The actual data loss was caused by Cleanup job J18 via committed operation C18 (J2, J3, B4)."
+    },
+    "agent_case_r18_missing_audit.json": {
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "responsible_actor": "Undetermined (DB audit missing)",
+      "finding_summary": "Claim that R18 caused the data loss is UNRESOLVED (Insufficient Evidence). While R18 issued a prohibited delete request and a later state check observed 0 rows, no database commit audit links the deletion to the agent rather than a concurrent cleanup process."
+    }
+  }
+}
